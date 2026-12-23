@@ -94,6 +94,12 @@ translation-only model. The 120-second exposure is the clearest single-frame
 compromise in this sequence; the shorter frame protects strong cores and the
 longer frame reveals more faint structure.
 
+## Exposure-ladder trade-off
+
+Relative to 120 s, the measured 180 s frame has 45.2% more bright pixels but 61.3% more pixels at or above 60,000 ADU. Its integrated signal is 45.6% higher rather than the ideal 50% increase. These descriptive ratios support investigating exposure ladders; they do not establish detector nonlinearity or saturation onset independently.
+
+**Skills demonstrated:** FITS detector analysis, background estimation, registration, exposure-response diagnostics, subpixel centroiding and separation of measured from simulated calibration evidence.
+
 ## Controlled centroid injection–recovery
 
 The v0.3 analysis tests that exposure-ladder rationale rather than
