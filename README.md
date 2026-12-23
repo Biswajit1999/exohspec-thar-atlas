@@ -127,6 +127,12 @@ data. Their lower axis is normalized detector position. The upper axis names
 the corresponding wavelength parameter λ(x,m), but numerical wavelengths are
 not invented where no calibrated pixel-to-wavelength mapping is available.
 
+## Time-resolved emission-profile characterisation
+
+A separate long-sequence experiment provides 58,870 accepted profile fits from 546 lamp exposures. Among 107 high-coverage features, median equivalent Gaussian FWHM is 3.759 pixels and median temporal width CV is 1.679%. Median ensemble-normalised flux CV is 2.053%. Feature width and flux-variability rankings repeat between the two temporal halves (Spearman rho 0.9994 and 0.9906 respectively).
+
+These detector-domain results motivate calibration-feature screening, but do not establish atomic identities, resolving power or independent-run repeatability. See the [temporal profile study](docs/TEMPORAL_PROFILE_STUDY.md) for methods and limitations.
+
 ## Scientific importance and applications
 
 Thorium-argon spectra are used for:
