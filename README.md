@@ -133,6 +133,15 @@ A separate long-sequence experiment provides 58,870 accepted profile fits from 5
 
 These detector-domain results motivate calibration-feature screening, but do not establish atomic identities, resolving power or independent-run repeatability. See the [temporal profile study](docs/TEMPORAL_PROFILE_STUDY.md) for methods and limitations.
 
+The [disjoint-feature Allan study](docs/ENSEMBLE_ALLAN_STUDY.md) compares
+motion measured by two disjoint feature sets in the later 273 epochs.
+At 16.02 min the Y detector Allan amplitude is **0.02374 px**, versus
+**0.00175 px** for the difference between groups. Both groups track most of the
+same time variability. The numeric tests and aggregate outputs are public.
+The measurement export remains private under the repository data policy.
+[Open the stability figure and averaging-time explorer](https://biswajit1999.github.io/exohspec-thar-atlas/#ensemble-allan).
+
+
 ## Scientific importance and applications
 
 Thorium-argon spectra are used for:

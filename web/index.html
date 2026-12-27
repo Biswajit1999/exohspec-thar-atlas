@@ -331,6 +331,21 @@
           <p>During practical laboratory work on the EXOhSPEC project, Biswajit Jana recorded several thorium-argon spectra and became interested in understanding what the bright lines represent, how they are produced, and why they are useful. That curiosity led to the analysis and educational report presented here. The author gratefully acknowledges Prof. Hugh Jones for supervision of the EXOhSPEC work and Prof. Bill Martin for guidance and supervision during the optics laboratory work at the University of Hertfordshire.</p>
         </section>
       </article>
+    <section id="ensemble-allan">
+      <h2>ThAr detector stability across averaging times</h2>
+      <p>Two disjoint feature groups track similar detector motion in 273 held-out epochs. At 16.02 min the Y group Allan amplitude is 0.02374 px and the group-difference amplitude is 0.00175 px.</p>
+      <figure>
+        <img style="width:100%;height:auto" src="research/ensemble-allan/ensemble_allan.svg" alt="Detector X and Y Allan amplitudes versus averaging time for two disjoint feature groups and their difference." />
+        <figcaption>Lines show medians over 20 partitions of the same measurement sequence. Shading gives the 10th–90th partition percentiles. The quantities are in detector pixels.</figcaption>
+      </figure>
+      <div id="allan-explorer" hidden>
+        <label>Averaging time <select id="allan-scale"></select></label>
+        <p id="allan-result" aria-live="polite"></p>
+      </div>
+      <p><a href="research/ensemble-allan/summary.json">Summary JSON</a> · <a href="research/ensemble-allan/partition_metrics.csv">Partition data CSV</a> · <a href="research/ensemble-allan/ensemble_allan.pdf">Figure PDF</a> · <a href="research/ensemble-allan/ensemble_allan.png">Figure PNG (300 DPI)</a> · <a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/ENSEMBLE_ALLAN_STUDY.md">Methods and limitations</a></p>
+    </section>
+    <script defer src="research/ensemble-allan/explorer.js"></script>
+
     </main>
 
     <footer><span>Thorium-argon spectral-line guide</span><span>Reproducible Python · Privacy-reviewed derivatives · No raw FITS published</span></footer>
