@@ -11,7 +11,6 @@ import zipfile
 
 import matplotlib
 import numpy as np
-import pandas as pd
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt  # noqa: E402
@@ -25,6 +24,8 @@ SEEDS = range(20)
 
 
 def load_archive(path):
+    import pandas as pd
+
     with path.open("rb") as source:
         digest = hashlib.sha256()
         for block in iter(lambda: source.read(1024 * 1024), b""):
@@ -110,6 +111,8 @@ def moments(delta_a, delta_b):
 
 
 def calculate(t, shift, ref):
+    import pandas as pd
+
     training = shift[:TRAIN]
     eligibility = np.isfinite(training).all(axis=2).mean(axis=0) >= .98
     strata = split_strata(ref, eligibility)
@@ -183,6 +186,8 @@ def plot(rows, cadence, output):
 
 
 def main():
+    import pandas as pd
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     args = parser.parse_args()

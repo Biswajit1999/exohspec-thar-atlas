@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from ensemble_allan import moments, paired_steps
+from ensemble_allan import moments, paired_steps  # noqa: E402
 
 
 class EnsembleAllanTests(unittest.TestCase):
