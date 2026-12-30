@@ -142,6 +142,24 @@ The measurement export remains private under the repository data policy.
 [Open the stability figure and averaging-time explorer](https://biswajit1999.github.io/exohspec-thar-atlas/#ensemble-allan).
 
 
+## Cross-half emission-profile validation
+
+A new Core-archive study compares elliptical Gaussian and Moffat profiles
+using two-way temporal-half holdout. Among 75 stack-qualified features,
+Moffat reduces median paired held-out shape error by **39.01%** and wins for
+73/75 features. The stricter 24-feature native-quality subset shows 7.43%
+median improvement in registered halves; unregistered native half-medians
+show 6.41% improvement, with 21/24 wins. Native equivalent moment widths
+increase by a median 12.47% when aperture radius increases from 5 to 7 px.
+
+These are detector-space, selection-conditioned shape diagnostics, not a
+validated wavelength solution or improvement in RV precision. The study
+includes methods, synthetic checks, aggregate figures, and limitations.
+See the [profile validation study](docs/PROFILE_VALIDATION_STUDY.md) and
+[aggregate results](results/profile-validation/summary.json).
+
+![Cross-half model comparison and native aperture sensitivity](results/profile-validation/profile_validation.png)
+
 ## Scientific importance and applications
 
 Thorium-argon spectra are used for:

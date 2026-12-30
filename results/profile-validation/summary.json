@@ -1,0 +1,117 @@
+{
+  "candidate_count": 5000,
+  "preserved_patches": 1000,
+  "native_epochs": 30,
+  "isolated_candidates": 972,
+  "native_quality_pass": 24,
+  "paired_model_success": 24,
+  "stack_quality_pass": 75,
+  "stack_paired_model_success": 75,
+  "cohort_overlap": 24,
+  "native_unregistered_median_half_model_success": 24,
+  "native_unregistered_gaussian_normalized_rmse_percent": {
+    "n": 24,
+    "median": 2.327594685604283,
+    "p16": 1.878317188861967,
+    "p84": 3.8319233405814184
+  },
+  "native_unregistered_moffat_normalized_rmse_percent": {
+    "n": 24,
+    "median": 2.124036967753539,
+    "p16": 1.6601045184100363,
+    "p84": 3.6763911641838805
+  },
+  "native_unregistered_moffat_lower_error_fraction": 0.875,
+  "native_unregistered_paired_relative_improvement_percent": {
+    "n": 24,
+    "median": 6.408433105611861,
+    "p16": 0.7156406979763276,
+    "p84": 12.027002859868082
+  },
+  "stack_gaussian_normalized_rmse_percent": {
+    "n": 75,
+    "median": 0.8803808563297276,
+    "p16": 0.7129351476612891,
+    "p84": 2.120438488510993
+  },
+  "stack_moffat_normalized_rmse_percent": {
+    "n": 75,
+    "median": 0.5308997203493131,
+    "p16": 0.1996268758356893,
+    "p84": 1.8515229375518047
+  },
+  "stack_moffat_lower_error_fraction": 0.9733333333333334,
+  "stack_paired_relative_improvement_percent": {
+    "n": 75,
+    "median": 39.01030962197909,
+    "p16": 7.109665883992573,
+    "p84": 71.96831729457323
+  },
+  "gaussian_normalized_rmse_percent": {
+    "n": 24,
+    "median": 2.099422409521451,
+    "p16": 1.4998697119222046,
+    "p84": 3.1029347136650762
+  },
+  "moffat_normalized_rmse_percent": {
+    "n": 24,
+    "median": 1.7675800248814078,
+    "p16": 1.406371468132308,
+    "p84": 2.8077551479019958
+  },
+  "moffat_lower_error_fraction": 0.9166666666666666,
+  "paired_relative_improvement_percent": {
+    "n": 24,
+    "median": 7.432695877405049,
+    "p16": 4.894343213080893,
+    "p84": 13.693661647518272
+  },
+  "feature_resampling_median_improvement_interval": [
+    5.335962240622683,
+    10.663545606332136
+  ],
+  "native_width_r5_px": {
+    "n": 24,
+    "median": 3.898549084196003,
+    "p16": 3.8222261186549575,
+    "p84": 4.097345292367058
+  },
+  "native_width_r7_px": {
+    "n": 24,
+    "median": 4.378293451927561,
+    "p16": 4.274707071070996,
+    "p84": 4.714664940276175
+  },
+  "width_aperture_relative_change_percent": {
+    "n": 24,
+    "median": 12.466567982673094,
+    "p16": 11.288713377890062,
+    "p84": 15.178073800565535
+  },
+  "width_cv_r5_percent": {
+    "n": 24,
+    "median": 1.0348244167163325,
+    "p16": 0.46210956750771853,
+    "p84": 2.321479626574224
+  },
+  "width_cv_r7_percent": {
+    "n": 24,
+    "median": 2.5468883242451055,
+    "p16": 0.6727701101658577,
+    "p84": 5.509261606547687
+  },
+  "flux_cv_raw_percent": {
+    "n": 24,
+    "median": 2.405879067932857,
+    "p16": 1.1051448780038338,
+    "p84": 3.3291159105644126
+  },
+  "flux_cv_disjoint_normalized_percent": {
+    "n": 24,
+    "median": 2.257989039001872,
+    "p16": 1.1615467392980845,
+    "p84": 3.487158588182759
+  },
+  "width_cv_rank_r5_r7_spearman": 0.9782608695652173,
+  "scope": "Selected uncalibrated detector-space features; no wavelength, species, resolution or independent-run claims."
+}
