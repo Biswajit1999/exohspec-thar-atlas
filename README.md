@@ -1,258 +1,262 @@
-# Thorium-Argon Spectral Lines
+# A study of thorium–argon emission lines with EXOhSPEC
 
-[![Scientific report](https://img.shields.io/badge/live-scientific_report-102f52)](https://biswajit1999.github.io/exohspec-thar-atlas/)
-[![Publish scientific report](https://github.com/Biswajit1999/exohspec-thar-atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/Biswajit1999/exohspec-thar-atlas/actions/workflows/pages.yml)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1e5e91)
-[![MIT License](https://img.shields.io/badge/license-MIT-c56820)](LICENSE)
+**Biswajit Jana** · University of Hertfordshire (MSc research) · Research summary, December 2026
 
-A scientific introduction to the thorium-argon hollow-cathode spectrum, using
-four privacy-reviewed FITS exposures recorded during practical work on the
-EXOhSPEC project.
+[Illustrated study](https://biswajit1999.github.io/exohspec-thar-atlas/) ·
+[Technical report](report/technical-report.md) ·
+[Printable report](output/pdf/exohspec-thar-detector-study.pdf)
 
-**[Read the illustrated report](https://biswajit1999.github.io/exohspec-thar-atlas/)**
+## Motivation
 
-![Measured Th-Ar spectral format with provisional dispersion and cross-dispersion directions](web/assets/detector-orientation.png)
+While working with the EXOhSPEC spectrograph, I recorded several thorium–argon (ThAr) exposures. The detector was crowded with bright spots of very different intensities and shapes. I wanted to understand what these features represented, why they were useful in astronomy, and how to decide which ones could eventually be trusted for calibration.
 
-## Introduction
+The problem is not simply to find the brightest pixels. A useful reference feature needs a known atomic wavelength, a measurable centre, sufficient signal, limited contamination from neighbouring lines and a stable profile. This study follows that question from the atomic physics of the hollow-cathode lamp to the behaviour of measured detector features. It does not attempt to assign wavelengths before the dispersion solution is established.
 
-This project began after recording thorium-argon lamp spectra with exposure
-times of 30, 60, 120, and 180 seconds. The dense field of bright features led
-to several questions: what produces these lines, which transitions belong to
-thorium or argon, why are some much brighter than others, and why is this source
-important in astronomical spectroscopy?
+## Physical principles
 
-A Th-Ar lamp is an emission source. An electrical discharge in low-pressure
-argon creates ions and energetic electrons. Argon ions bombard the
-thorium-bearing cathode, releasing thorium atoms by sputtering. Excited neutral
-and ionized atoms then emit photons at discrete energies. These appear as
-narrow bright lines rather than the dark deficits seen in absorption spectra.
+### The hollow-cathode lamp
 
-Thorium supplies a dense forest of lines across the optical spectrum. Argon
-sustains the discharge and contributes its own lines, including several strong
-red and near-infrared features. The combination provides many reference
-wavelengths for mapping detector position onto physical wavelength.
+![Pen-style schematic of a generic hollow-cathode lamp](web/assets/concept-thar-lamp.png)
 
-## Thorium and argon reference lines
+*Figure 1. Generic cross-section; schematic, not the EXOhSPEC optical layout or a photograph.*
 
-![Selected NIST thorium and argon reference lines from the violet-blue to red wavelength regions](web/assets/thar-visible-reference-lines.png)
+A potential difference sustains a discharge in low-pressure argon. Positive Ar ions bombard the thorium-bearing cathode, releasing Th atoms by sputtering. Collisions excite atoms and ions; radiative decay produces discrete photons. Light exits through the window and enters the spectrograph. In an emission spectrum these transitions appear as bright lines; in stellar absorption spectra cooler material removes light at particular wavelengths, leaving dark lines in a continuum. Th I and Ar I denote neutral atoms; Th II and Ar II denote singly ionised atoms.
 
-The reference guide separates **Th I and Th II** from **Ar I and Ar II**.
-Roman numeral I means a neutral atom and II means a singly ionized atom. The
-left side is the shorter-wavelength violet/blue region; wavelength increases
-toward the red side on the right.
+![Schematic of sputtering, excitation and radiative decay](web/assets/concept-thar-emission-process.png)
 
-The selected wavelengths come from the NIST Atomic Spectra Database. Strengths
-are normalized separately within the thorium and argon panels, so their heights
-show prominent reference features but do not predict their brightness in this
-particular lamp exposure. Lamp current, pressure, optical throughput, detector
-sensitivity, and saturation all affect measured intensity.
+*Figure 2. Three physical steps. Th\* denotes an excited atom; the energy levels are schematic.*
 
-The supplied FITS frames do not contain a validated wavelength solution.
-Therefore, the NIST species names are shown in a separate reference plot and
-are not attached to individual detector spots. That distinction prevents an
-uncalibrated bright feature from being incorrectly called thorium or argon.
+For upper and lower energy levels $E_u$ and $E_l$,
 
-## Lines marked in the 120-second FITS frame
+$$
+ E_u-E_l=h\nu=\frac{hc}{\lambda_{\mathrm{vac}}},\qquad
+ \tilde\nu=\frac{1}{\lambda_{\mathrm{vac}}}.
+$$
 
-![Selected measured emission-feature candidates labelled L01 to L24](web/assets/measured-line-candidates-120s.png)
+Here $h$ is Planck's constant, $c$ is the speed of light and $\tilde\nu$ is the vacuum wavenumber. For example, a photon of 500 nm has energy approximately 2.48 eV. The line's wavelength is fixed by the transition, but the recorded intensity depends on excited-state population, transition probability, discharge conditions, optical throughput and detector response. For an optically thin line, the emitted power is proportional to $N_u A_{ul}h\nu$, where $N_u$ is the upper-level population and $A_{ul}$ is its spontaneous transition probability.
 
-Python detects and marks 24 strong, spatially separated features in the
-120-second frame. The labels L01–L24 are stable detector-feature identifiers,
-not atomic names. Their normalized positions and relative peak signals are
-published in
-[the measured-candidate table](data/derived/measured-line-candidates-120s.csv).
-Assigning a wavelength and a Th I, Th II, Ar I, or Ar II identity requires an
-order trace and a matched dispersion solution.
+Thorium provides a rich set of well-characterised transitions. Argon is the discharge gas and supplies its own spectral lines; pressure-dependent shifts and strong or blended features warrant care. The NIST atlas and the HARPS line list of Lovis & Pepe (2007) are useful references, but their relative strengths are not a prediction of the observed EXOhSPEC intensity.
 
-![Measured format with both possible blue-to-red wavelength directions](web/assets/measured-blue-red-status.png)
+![Selected reference wavelengths for neutral and singly ionised Th and Ar](web/assets/thar-visible-reference-lines.png)
 
-The detector establishes the axis along which wavelength changes, but not
-which end is blue or red. The FITS header contains no wavelength calibration,
-so the two mirror directions remain possible. A known line/order match chooses
-the correct sense; after that, the NIST reference wavelengths above can be
-fitted to detector centroids.
+*Figure 3. Selected NIST reference lines, not identifications of the measured detector spots. Strengths are separately normalised for Th and Ar.*
 
-## What was measured from the four FITS images
+### Why wavelength calibration matters in astronomy
 
-The Python analysis reads the two-dimensional FITS arrays, applies FITS scaling,
-estimates the detector background, counts bright and near-ceiling pixels,
-compares integrated response, measures translational registration, constructs
-an HDR signal-rate image, finds candidate features, and extracts representative
-detector-space profiles.
+An echelle grating separates wavelengths into orders. With the usual in-plane reflection convention, the grating equation is
 
-| Exposure | Median background | Robust sigma | Bright pixels | Pixels >= 60,000 ADU | Signal / 30 s |
-|---:|---:|---:|---:|---:|---:|
-| 30 s | 502 ADU | 2.965 ADU | 6,267 | 1 | 1.00000 |
-| 60 s | 504 ADU | 4.448 ADU | 10,906 | 15 | 1.97961 |
-| 120 s | 505 ADU | 4.448 ADU | 17,998 | 75 | 4.01202 |
-| 180 s | 508 ADU | 4.448 ADU | 26,132 | 121 | 5.84104 |
+$$
+m\lambda=d(\sin\alpha+\sin\beta),
+$$
 
-The common unsaturated response gives **R² = 0.999276**, with a maximum
-fractional residual of **1.994%**. The largest estimated translation relative
-to the 120-second frame is **0.071 native pixel** under the stated
-translation-only model. The 120-second exposure is the clearest single-frame
-compromise in this sequence; the shorter frame protects strong cores and the
-longer frame reveals more faint structure.
+where $m$ denotes diffraction order, $d$ the groove spacing, and $\alpha,\beta$ the incidence and diffraction angles. A real instrument also includes cross-dispersion and camera distortion. Once spectral orders are traced and reference lines matched, a polynomial in scaled detector coordinate $u$ and order may describe the dispersion:
 
-## Exposure-ladder trade-off
+$$
+\lambda(u,m)=\sum_{i=0}^{p}\sum_{j=0}^{q}a_{ij}T_i(u)T_j(v_m).
+$$
 
-Relative to 120 s, the measured 180 s frame has 45.2% more bright pixels but 61.3% more pixels at or above 60,000 ADU. Its integrated signal is 45.6% higher rather than the ideal 50% increase. These descriptive ratios support investigating exposure ladders; they do not establish detector nonlinearity or saturation onset independently.
+$T_i$ denotes a Chebyshev polynomial and $v_m$ is a scaled order coordinate. This is an example model, not a fitted EXOhSPEC solution. Validation would require independent line matches, consistent air/vacuum wavelengths, uncertainties and held-out residuals. The displayed X and Y directions are not celestial north and south. Neither a horizontal nor a vertical axis, nor either sign along an order, can be assigned from the display alone.
 
-**Skills demonstrated:** FITS detector analysis, background estimation, registration, exposure-response diagnostics, subpixel centroiding and separation of measured from simulated calibration evidence.
+The non-relativistic Doppler relation connects wavelength errors to apparent velocity, and resolving power is defined using a spectral resolution element:
 
-## Controlled centroid injection–recovery
+$$
+\Delta v\simeq c\frac{\Delta\lambda}{\lambda},
+\qquad R=\frac{\lambda}{\Delta\lambda_{\mathrm{res}}}.
+$$
 
-The v0.3 analysis tests that exposure-ladder rationale rather than
-leaving it qualitative. A seeded detector simulation injects known sub-pixel
-centroids for the 24 published feature strengths 1,000 times each and compares
-four estimators on identical realizations.
+For a hypothetical 500 nm line, a 1 m/s shift corresponds to about $1.67\times10^{-6}$ nm. A detector displacement can only be converted to velocity when the local dispersion is known, through $\Delta\lambda\simeq(\partial\lambda/\partial x)_m\Delta x$. This is why calibration matters for stellar radial velocities, exoplanet searches and quantitative spectroscopy of astronomical objects. A two-dimensional spot width alone does not give resolving power.
 
-| Strength band | Fixed 180 s RMSE | Pixelwise HDR RMSE | Change |
+## Observations
+
+The study uses two distinct observational sets:
+
+| Data set | Material | Purpose |
+|---|---|---|
+| Exposure ladder | Four FITS frames: 30, 60, 120 and 180 s | Response, near-ceiling pixels, registration and exposure choice |
+| Long sequence | 546 exposures of 53 s each; 108 tracked features | Temporal profile and centroid behaviour |
+| Long-sequence stacks | 182 accepted registered contributors, split into two sets of 91 | Cross-half feature detection and model validation |
+| Native subsets | 30 sampled cutout epochs; eight full-frame native snapshots | Shape and aperture sensitivity; quality screening |
+
+![Measured detector format in normalized display coordinates](web/assets/detector-orientation.png)
+
+*Figure 4. Measured HDR detector derivative in arbitrary normalised display coordinates; no wavelength direction has been assigned. A dispersion trace could be horizontal, vertical, inclined or curved in the displayed image. Wavelength also changes between orders.*
+
+The long sequence yielded 58,870 accepted elliptical-Gaussian fits from 108 features; 107 meet a 90% coverage requirement. The two registered half-stacks contain disjoint exposure groups from the same run. The native subsets are not independent observing runs. The reconstructed FITS archive passed SHA-256 and ZIP validation, and all 13 FITS files matched the supplied manifest. Raw frames, headers, individual long-sequence coordinates, exact detector geometry and laboratory details are not published.
+
+## Methods
+
+### Background, signal and line profiles
+
+I use the local background $B$ to separate the feature from its surroundings. A robust scatter estimate is
+
+$$
+\hat\sigma=1.4826\,\operatorname{median}(|I_i-\operatorname{median}(I)|).
+$$
+
+For pixels in an aperture $\mathcal A$, signed background-subtracted flux and centroid are
+
+$$
+ F=\sum_{i\in\mathcal A}(I_i-B),\qquad
+ \bar x=\frac{\sum_{i\in\mathcal A}x_i(I_i-B)}{F}.
+$$
+
+The same expression gives $\bar y$. Moments, fitted widths and ellipticity screen weak, asymmetric, undersampled or contaminated candidates, but do not uniquely identify blends. In rotated principal coordinates $u,v$, the elliptical Gaussian and Moffat models are
+
+$$
+ G=B+A\exp\left[-\tfrac12\left(\frac{u^2}{\sigma_u^2}+\frac{v^2}{\sigma_v^2}\right)\right],
+$$
+
+$$
+ M=B+A\left[1+\frac{u^2}{a^2}+\frac{v^2}{b^2}\right]^{-\beta},\quad\beta>0.
+$$
+
+The Gaussian FWHM in one principal direction is $2\sqrt{2\ln2}\,\sigma$; the Moffat FWHM along its $a$ axis is $2a\sqrt{2^{1/\beta}-1}$. The wing-bearing Moffat may better describe profiles, but a more flexible fit must predict held-out observations before being preferred. Equivalent moment widths used in the full-frame screening and fitted Gaussian widths are different estimators.
+
+### Exposure and validation
+
+A signal-rate estimator is $S=(I-B)/t$, with exposure time $t$. The high-dynamic-range (HDR) method takes the longest eligible exposure per pixel within the chosen 60,000 ADU selection ceiling. The ceiling is an operational threshold, not a measured detector-linearity limit.
+
+I compare integrated response on a common unsaturated mask, use phase correlation to estimate translations, and test centroid recovery from known injected centres. In the longer sequence, the coefficient of variation and root-mean-square error are
+
+$$
+\mathrm{CV}=100\frac{s}{\bar q}\%,\qquad
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(q_i-\hat q_i)^2}.
+$$
+
+For sampled centroid motion, adjacent block averages at duration $\tau$ give an overlapping Allan amplitude
+
+$$
+\sigma_{\mathrm A}(\tau)=\sqrt{\tfrac12\left\langle(\bar x_{k+1}-\bar x_k)^2\right\rangle},
+$$
+
+where two adjacent equal-duration blocks are compared for each eligible overlapping window. All displacement measures remain in detector pixels.
+
+For the full-frame study, a difference of Gaussian filters (1.2 and 4 px) finds local-contrast maxima; the contrast uses the tile median and MAD rather than calibrated photon-noise S/N. Matching uses mutual nearest neighbours within 1.5 px. Negative maxima and position-offset controls test whether recurrence alone is sufficient. Native screening adds isolation, local contrast, centroid, covariance, width and ceiling criteria. Details and exact gates are in the linked reproducibility notes.
+
+## Results
+
+### Exposure ladder and centroid recovery
+
+| Exposure | Background (ADU) | Bright pixels | Pixels ≥60,000 ADU | Relative signal |
+|---:|---:|---:|---:|---:|
+| 30 s | 502 | 6,267 | 1 | 1.000 |
+| 60 s | 504 | 10,906 | 15 | 1.980 |
+| 120 s | 505 | 17,998 | 75 | 4.012 |
+| 180 s | 508 | 26,132 | 121 | 5.841 |
+
+![Detector response and exposure diagnostics](web/assets/detector-diagnostics.png)
+
+*Figure 5. Measurements from the four exposures.*
+
+The common unsaturated response has through-origin $R^2=0.999276$ and a maximum fractional residual of 1.994%. Maximum estimated translation relative to the 120 s frame is 0.071 px under a translation-only estimator. The 180 s frame reveals more structure but has 61.3% more near-ceiling pixels than the 120 s frame. I treat 120 s as a practical compromise for this particular ladder, not a universal exposure prescription.
+
+![Measured features L01 to L24 in the 120 s frame](web/assets/measured-line-candidates-120s.png)
+
+*Figure 6. Detector identifiers L01–L24; they are not atomic identifications.*
+
+In 24,000 seeded isolated-Gaussian injections based on the relative strengths of those 24 candidates, the HDR estimator improved synthetic centroid recovery:
+
+| Cohort | Fixed 180 s RMSE (px) | Pixelwise HDR RMSE (px) | Change |
 |---|---:|---:|---:|
-| All 24 features | 0.008338 px | 0.004675 px | 43.9% lower |
-| 7 strong features | 0.012954 px | 0.002086 px | 83.9% lower |
-| 12 faint features | 0.005834 px | 0.005834 px | unchanged |
+| All | 0.008338 | 0.004675 | 43.9% lower |
+| Strong | 0.012954 | 0.002086 | 83.9% lower |
+| Faint | 0.005834 | 0.005834 | Unchanged |
 
-The predeclared strong-feature null is rejected and the faint-feature guardrail
-passes. This is a **synthetic detector-domain validation**, not a measured
-wavelength solution or an estimate of EXOhSPEC radial-velocity precision. Read
-the [study design and limitations](docs/CENTROID_RECOVERY_STUDY.md), the
-[claims register](docs/CLAIMS.md), and the
-[machine-readable results](results/centroid-recovery/report.json).
+This is a controlled **simulation**, not an on-sky measurement. See [injection design and results](docs/CENTROID_RECOVERY_STUDY.md).
 
-![Python-derived detector-space profiles with a wavelength parameter shown above the measured detector coordinate](web/assets/representative-profiles.png)
+### Stability across the long sequence
 
-The large peaks and smaller fluctuations in these profiles come from the FITS
-data. Their lower axis is normalized detector position. The upper axis names
-the corresponding wavelength parameter λ(x,m), but numerical wavelengths are
-not invented where no calibrated pixel-to-wavelength mapping is available.
+Among 107 high-coverage features, median fitted equivalent Gaussian FWHM is 3.759 px; median temporal width CV is 1.679% and median ensemble-normalised flux CV is 2.053%. Width and normalised-flux variability rankings agree between temporal halves (Spearman $\rho=0.9994$ and 0.9906).
 
-## Time-resolved emission-profile characterisation
+For two disjoint spatially stratified feature groups, evaluated on the later 273 epochs, the Y group Allan amplitude at 16.02 min is 0.02374 px, compared with a group-difference amplitude of 0.00175 px. This indicates largely shared motion, not an absolute RV precision or an independent laboratory repeat.
 
-A separate long-sequence experiment provides 58,870 accepted profile fits from 546 lamp exposures. Among 107 high-coverage features, median equivalent Gaussian FWHM is 3.759 pixels and median temporal width CV is 1.679%. Median ensemble-normalised flux CV is 2.053%. Feature width and flux-variability rankings repeat between the two temporal halves (Spearman rho 0.9994 and 0.9906 respectively).
+![Disjoint-feature Allan stability](web/research/ensemble-allan/ensemble_allan.svg)
 
-These detector-domain results motivate calibration-feature screening, but do not establish atomic identities, resolving power or independent-run repeatability. See the [temporal profile study](docs/TEMPORAL_PROFILE_STUDY.md) for methods and limitations.
+*Figure 7. Detector stability versus averaging duration, medians over 20 partitions of the same held-out sequence; bands indicate partition sensitivity.*
 
-The [disjoint-feature Allan study](docs/ENSEMBLE_ALLAN_STUDY.md) compares
-motion measured by two disjoint feature sets in the later 273 epochs.
-At 16.02 min the Y detector Allan amplitude is **0.02374 px**, versus
-**0.00175 px** for the difference between groups. Both groups track most of the
-same time variability. The numeric tests and aggregate outputs are public.
-The measurement export remains private under the repository data policy.
-[Open the stability figure and averaging-time explorer](https://biswajit1999.github.io/exohspec-thar-atlas/#ensemble-allan).
+[Temporal methods](docs/TEMPORAL_PROFILE_STUDY.md) · [Allan analysis](docs/ENSEMBLE_ALLAN_STUDY.md)
 
+### Gaussian versus Moffat profiles
 
-## Cross-half emission-profile validation
+![Cross-half profile model comparison](results/profile-validation/profile_validation.png)
 
-A new Core-archive study compares elliptical Gaussian and Moffat profiles
-using two-way temporal-half holdout. Among 75 stack-qualified features,
-Moffat reduces median paired held-out shape error by **39.01%** and wins for
-73/75 features. The stricter 24-feature native-quality subset shows 7.43%
-median improvement in registered halves; unregistered native half-medians
-show 6.41% improvement, with 21/24 wins. Native equivalent moment widths
-increase by a median 12.47% when aperture radius increases from 5 to 7 px.
+*Figure 8. Two-way temporal-half prediction and native aperture sensitivity.*
 
-These are detector-space, selection-conditioned shape diagnostics, not a
-validated wavelength solution or improvement in RV precision. The study
-includes methods, synthetic checks, aggregate figures, and limitations.
-See the [profile validation study](docs/PROFILE_VALIDATION_STUDY.md) and
-[aggregate results](results/profile-validation/summary.json).
+Moffat profiles reduce the median paired held-out shape error by 39.01% for 75 stack-qualified features (73/75 wins). A stricter 24-feature native-quality subset gives a 7.43% median improvement in registered stacks and 6.41% in native half-medians (21/24 wins in the latter). Increasing the native aperture radius from 5 to 7 px increases median equivalent moment width by 12.47%. The result argues for explicit wing and aperture testing rather than assuming a Gaussian width is intrinsic. Selection and possible profile correlations prevent extrapolating to every line.
 
-![Cross-half model comparison and native aperture sensitivity](results/profile-validation/profile_validation.png)
+[Profile validation methods](docs/PROFILE_VALIDATION_STUDY.md) · [Aggregate results](results/profile-validation/summary.json)
 
-## Full-frame repeatability and native-quality screening
+### Repeatability is not line identity
 
-The reconstructed private FITS archive enables a full-frame cross-half
-census of two 91-exposure stacks and validation against eight native
-snapshots. At local contrast 40, **2,057/2,086 (98.61%)** positive candidates
-recur, but 609/658 (92.55%) negative features also recur. Repetition alone
-is not an atomic-line identification or calibration-quality guarantee.
-At contrast 8, 50,204 mutual matches yield 18,352 isolated candidates;
-136 pass the strict native shape gate in all eight snapshots.
+![Full-frame repeatability and native screening](results/full-frame-repeatability/repeatability.png)
 
-For this selected cohort, median width CV is **1.06%** and median aperture
-flux CV is **1.80%**. A spatially blocked validation finds a position-only
-linear width model worse than a constant baseline (0.336 versus 0.302 px
-RMSE). The study documents this negative result rather than recommending
-an unsupported correction.
+*Figure 9. Positive candidates, negative-contrast and position-offset controls, and native quality gate.*
 
-The purpose is to establish a reproducible candidate-quality workflow for
-future wavelength calibration, using robust statistics, native photometry,
-control experiments and held-out spatial validation. See the
-[full-frame study](docs/REPEATABILITY_STUDY.md),
-[aggregate results](results/full-frame-repeatability/summary.json) and
-[spatial validation figure](results/full-frame-repeatability/spatial_validation.png).
+| Local contrast | Half A positives | Mutual matches | Half A matched |
+|---:|---:|---:|---:|
+| 8 | 62,818 | 50,204 | 79.92% |
+| 20 | 5,638 | 5,046 | 89.50% |
+| 40 | 2,086 | 2,057 | 98.61% |
 
-![Full-frame repeatability and native validation](results/full-frame-repeatability/repeatability.png)
+At the highest threshold, 609 of 658 negative features (92.55%) also recur. Persistence cannot establish atomic identity: optical/background structure, filter ringing and detector effects can persist too. Of the 50,204 moderate-threshold matches, 18,352 meet the detector-space isolation criterion and only 136 pass the strict native gate in all eight snapshots. In those 136 features the median equivalent moment width is 3.976 px, median width CV 1.06%, and median signed-aperture flux CV 1.80%. These are conditional descriptive statistics.
 
-## Scientific importance and applications
+![Spatial holdout and contrast versus native-quality yield](results/full-frame-repeatability/spatial_validation.png)
 
-Thorium-argon spectra are used for:
+*Figure 10. Region-held-out width prediction and native-gate yield.*
 
-- absolute wavelength calibration of spectrographs;
-- monitoring movement and drift of the spectral format;
-- supporting radial-velocity measurements;
-- checking order tracing, extraction, focus, and line shape;
-- providing absolute anchors alongside Fabry-Pérot etalons or frequency combs.
+All 136 survive the higher joint-contrast threshold of 40, but that is still only 136/1,146 (11.87%) of the isolated candidates at that threshold. A linear position-only width model also fails to outperform a constant baseline in spatial holdout (0.336 versus 0.302 px RMSE, 132 features in six eligible regions). I therefore do not recommend that correction on this evidence.
 
-In exoplanet work the lamp does not detect a planet directly. It establishes the
-wavelength coordinate needed before a small stellar Doppler shift or planetary
-atmospheric signal can be interpreted.
+[Full-frame analysis](docs/REPEATABILITY_STUDY.md) · [Aggregate results](results/full-frame-repeatability/summary.json)
 
-## Project files
+## Conclusions and what I learnt
 
-- [Interactive report](https://biswajit1999.github.io/exohspec-thar-atlas/)
-- [Technical report](report/technical-report.md)
-- [PDF report](output/pdf/exohspec-thar-detector-study.pdf)
-- [NIST reference-line subset](data/derived/nist-visible-reference-lines.csv)
-- [Measured 120 s feature table](data/derived/measured-line-candidates-120s.csv)
-- [Analysis methodology](docs/methodology.md)
-- [Centroid injection–recovery study](docs/CENTROID_RECOVERY_STUDY.md)
-- [Claims register](docs/CLAIMS.md)
-- [Limitations](docs/LIMITATIONS.md)
-- [`src/exohspec_thar`](src/exohspec_thar): FITS and numerical analysis
-- [`scripts`](scripts): analysis, plotting, and report builders
-- [`tests`](tests): numerical and privacy-contract tests
+The original question was why a thorium–argon spectrum has so many bright lines. The observations led to a more specific problem: how to select features that are useful rather than merely visible.
 
-## Reproduce the analysis
+- The exposure ladder shows the trade-off between detecting faint structure and retaining headroom for bright cores. The simulated centroid test explains why multiple exposures may help.
+- Profile widths and intensity variability differ persistently from feature to feature within one experiment. Wing-sensitive fits and aperture choices affect width estimates.
+- Even a highly repeatable detector feature need not be an identified, usable spectral line. Strong controls, native profiles and independent validation matter.
+- A simple spatial correction was not supported by held-out data. A negative result is preferable to applying a model whose apparent fit does not generalise.
+
+Through the work I developed experience with FITS and detector arrays, Python/NumPy/SciPy, robust background statistics, image registration, subpixel centroiding, multi-exposure combination, numerical optimisation, temporal and spatial holdout, Allan statistics and scientific plotting. Equally important was learning to keep simulated performance, direct measurements and physical interpretations separate.
+
+The next step is order tracing, extraction and matching to an independently vetted ThAr reference list, followed by a wavelength solution with held-out residuals and an uncertainty budget. No measured resolving power, absolute wavelength solution, atomic identification or radial-velocity precision is claimed here. The long sequence is from one run, the ladder has one exposure per duration, and native screening is restricted to selected snapshots. Bias/dark/flat corrections and independent instrumental calibration remain limitations of the supplied archive.
+
+## Reproducibility and data access
+
+Public files provide analysis code, derived reference wavelengths, normalised detector displays, aggregate results and synthetic regression tests. The private FITS archive and raw temporal tables are not included, so the empirical studies require authorised access to those inputs.
 
 ```bash
 python -m pip install -e ".[dev,reference]"
-python scripts/build_products.py ThAr_30sec.fit ThAr_60sec.fit \
-  ThAr_120sec.fit ThAr_180sec.fit --output-root .
-python scripts/build_science_report.py ThAr_30sec.fit ThAr_60sec.fit \
-  ThAr_120sec.fit ThAr_180sec.fit --output-root .
-python scripts/build_reference_line_guide.py
-python scripts/build_explanatory_figures.py
-python scripts/build_pdf_report.py
 python scripts/run_centroid_recovery.py
+python scripts/build_lamp_schematics.py
 pytest
 ```
 
-Run `python scripts/build_reference_line_guide.py --refresh` to refresh the
-selected visible-range reference wavelengths from NIST ASD.
+- [Analysis methodology](docs/methodology.md), [claims and evidence](docs/CLAIMS.md), [limitations](docs/LIMITATIONS.md)
+- [NIST reference subset](data/derived/nist-visible-reference-lines.csv), [L01–L24 measured candidates](data/derived/measured-line-candidates-120s.csv)
+- [Analysis scripts](scripts), [Python package](src/exohspec_thar), [tests](tests), [citation metadata](CITATION.cff)
 
-## Data boundary
+For authorised access to the four original frames, rebuild the exposure-ladder products with:
 
-The public repository includes normalized coordinates, aggregate measurements,
-reference wavelengths, analysis code, and display-ready derivatives. Raw FITS
-files, full headers, exact detector geometry, serial information, optical
-prescriptions, and laboratory layout are intentionally excluded. The two lamp
-illustrations are clearly marked conceptual images and are not measured data.
+```bash
+python scripts/build_products.py ThAr_30sec.fit ThAr_60sec.fit ThAr_120sec.fit ThAr_180sec.fit --output-root .
+python scripts/build_science_report.py ThAr_30sec.fit ThAr_60sec.fit ThAr_120sec.fit ThAr_180sec.fit --output-root .
+python scripts/build_reference_line_guide.py
+python scripts/build_explanatory_figures.py
+```
+
+The long-sequence methods and private-archive commands are given in the linked study notes. The website and technical report are generated from this README with `python scripts/build_study_site.py` (Pandoc required); the printable report uses Pandoc and ReportLab. The lamp illustrations are original programmatically drawn pen-style schematics, not photographs or reproductions of the instrument. The numerical plots are derived from measured or explicitly simulated data as indicated.
 
 ## Acknowledgements
 
-During practical laboratory work on the EXOhSPEC project, **Biswajit Jana**
-recorded several thorium-argon spectra and became interested in what the bright
-lines represent, how they are produced, and why they are useful. That curiosity
-led to this analysis and educational report. The author gratefully acknowledges
-**Prof. Hugh Jones** for supervision of the EXOhSPEC work and **Prof. Bill
-Martin** for guidance and supervision during the optics laboratory work at the
-University of Hertfordshire.
+I thank **Prof. Hugh Jones** for supervising my EXOhSPEC research and **Prof. Bill Martin** for his guidance and supervision during my optics laboratory work at the University of Hertfordshire. This study grew out of that practical work. It is a personal research analysis, not an official instrument calibration or a statement of endorsement by the supervisors.
 
-## Citation and sources
+## References
 
-Citation metadata are provided in [CITATION.cff](CITATION.cff). Atomic
-wavelengths are sourced from the
-[NIST Atomic Spectra Database](https://physics.nist.gov/asd) and NIST SRD 161.
-Code and original explanatory text are released under the MIT License.
+1. [NIST Atomic Spectra Database](https://physics.nist.gov/asd), SRD 78, and [Spectrum of Th-Ar Hollow Cathode Lamps](https://www.nist.gov/pml/spectrum-th-ar-hollow-cathode-lamps), SRD 161.
+2. Redman, S. L., Nave, G. & Sansonetti, C. J. (2014). [The spectrum of thorium from 250 nm to 5500 nm: Ritz wavelengths and optimized energy levels](https://www.nist.gov/publications/spectrum-thorium-250-nm-5500-nm-ritz-wavelengths-and-optimized-energy-levels).
+3. Lovis, C. & Pepe, F. (2007). [A new list of thorium and argon spectral lines in the visible](https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/A%2BA/468/1115?format=html), A&A 468, 1115.
+4. Murphy, M. T., Tzanavaris, P., Webb, J. K. & Lovis, C. (2007). [Selection of ThAr lines for wavelength calibration of echelle spectra](https://arxiv.org/abs/astro-ph/0703623).
+5. Riley, W. J. & Howe, D. A. (2008). [Handbook of Frequency Stability Analysis](https://doi.org/10.6028/NIST.SP.1065), NIST SP 1065.
+
+Code and original explanatory text are released under the MIT licence. Cite the repository using [CITATION.cff](CITATION.cff).

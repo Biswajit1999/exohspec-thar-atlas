@@ -1,353 +1,603 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A scientific guide to thorium-argon spectral lines: hollow-cathode emission physics, line formation, astronomical applications, and a measured FITS example." />
-    <meta name="keywords" content="thorium argon spectrum, Th-Ar spectral lines, emission lines, hollow cathode lamp, wavelength calibration, astronomy spectroscopy, FITS spectrum" />
-    <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Thorium-Argon Spectral Lines: Emission Physics and a Measured Example","author":{"@type":"Person","name":"Biswajit Jana"},"keywords":["thorium-argon spectrum","Th-Ar spectral lines","emission lines","hollow-cathode lamp","wavelength calibration","astronomical spectroscopy"],"url":"https://biswajit1999.github.io/exohspec-thar-atlas/"}
-    </script>
-    <title>Thorium-Argon Spectral Lines | Scientific Guide</title>
-    <link rel="stylesheet" href="styles.css?v=4" />
-    <script src="app.js?v=4" defer></script>
-  <!-- Search discovery metadata: maintained by the portfolio indexing workflow. -->
-  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-  <link rel="canonical" href="https://biswajit1999.github.io/exohspec-thar-atlas/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Biswajit Jana — Research Software">
-  <meta property="og:title" content="Thorium-Argon Spectral Lines | Scientific Guide">
-  <meta property="og:description" content="A scientific guide to thorium-argon spectral lines: hollow-cathode emission physics, line formation, astronomical applications, and a measured FITS example.">
-  <meta property="og:url" content="https://biswajit1999.github.io/exohspec-thar-atlas/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Thorium-Argon Spectral Lines | Scientific Guide">
-  <meta name="twitter:description" content="A scientific guide to thorium-argon spectral lines: hollow-cathode emission physics, line formation, astronomical applications, and a measured FITS example.">
-  <script id="search-structured-data" type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "@id": "https://biswajit1999.github.io/exohspec-thar-atlas/#application",
-  "name": "Thorium-Argon Spectral Lines | Scientific Guide",
-  "description": "A scientific guide to thorium-argon spectral lines: hollow-cathode emission physics, line formation, astronomical applications, and a measured FITS example.",
-  "url": "https://biswajit1999.github.io/exohspec-thar-atlas/",
-  "codeRepository": "https://github.com/Biswajit1999/exohspec-thar-atlas",
-  "author": {
-    "@type": "Person",
-    "name": "Biswajit Jana",
-    "url": "https://github.com/Biswajit1999"
-  },
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires a modern web browser",
-  "isAccessibleForFree": true,
-  "keywords": [
-    "astronomy",
-    "astrophysics",
-    "scientific computing"
-  ],
-  "dateModified": "2026-10-04",
-  "inLanguage": "en"
-}
-  </script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Biswajit Jana's study of ThAr emission physics and measured EXOhSPEC detector profiles, exposure response, stability and validation.">
+<meta name="author" content="Biswajit Jana">
+<link rel="canonical" href="https://biswajit1999.github.io/exohspec-thar-atlas/">
+<title>A study of thorium–argon emission lines with EXOhSPEC | Biswajit Jana</title>
+<link rel="stylesheet" href="styles.css?v=5">
+<script src="app.js?v=5" defer></script>
+<script src="research/ensemble-allan/explorer.js" defer></script>
 </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="topbar">
-      <a class="identity" href="#top" aria-label="Thorium-argon spectrum guide home">
-        <svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><path d="M8 22h28M12 14h20M12 30h20M18 5v34M26 5v34"/></svg>
-        <span><b>TH-AR SPECTRUM</b><small>Emission-line guide</small></span>
-      </a>
-      <nav aria-label="Report sections">
-        <a href="#data">Data</a><a href="#spectrum">Spectrum</a><a href="#results">Results</a><a href="#physics">Physics</a><a href="#methods">Methods</a><a href="exohspec-thar-detector-study.pdf">PDF</a>
-      </nav>
-    </header>
+<body>
+<header><div class="bar"><a href="#main">Biswajit Jana / EXOhSPEC</a>
+<nav aria-label="Study sections"><a href="#physics">Physics</a><a href="#data">Observations</a>
+<a href="#methods">Methods</a><a href="#results">Results</a><a href="#interpretation">Conclusions</a>
+<a href="https://github.com/Biswajit1999/exohspec-thar-atlas">GitHub</a></nav></div></header>
+<main id="main">
+<h1 id="a-study-of-thoriumargon-emission-lines-with-exohspec">A study of
+thorium–argon emission lines with EXOhSPEC</h1>
+<p><strong>Biswajit Jana</strong> · University of Hertfordshire (MSc
+research) · Research summary, December 2026</p>
+<p><a
+href="https://biswajit1999.github.io/exohspec-thar-atlas/">Illustrated
+study</a> · <a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/report/technical-report.md">Technical report</a> ·
+<a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/output/pdf/exohspec-thar-detector-study.pdf">Printable
+report</a></p>
+<h2 id="motivation">Motivation</h2>
+<p>While working with the EXOhSPEC spectrograph, I recorded several
+thorium–argon (ThAr) exposures. The detector was crowded with bright
+spots of very different intensities and shapes. I wanted to understand
+what these features represented, why they were useful in astronomy, and
+how to decide which ones could eventually be trusted for
+calibration.</p>
+<p>The problem is not simply to find the brightest pixels. A useful
+reference feature needs a known atomic wavelength, a measurable centre,
+sufficient signal, limited contamination from neighbouring lines and a
+stable profile. This study follows that question from the atomic physics
+of the hollow-cathode lamp to the behaviour of measured detector
+features. It does not attempt to assign wavelengths before the
+dispersion solution is established.</p>
+<h2 id="physics">Physical principles</h2>
+<h3 id="the-hollow-cathode-lamp">The hollow-cathode lamp</h3>
+<p><img src="assets/concept-thar-lamp.png"
+alt="Pen-style schematic of a generic hollow-cathode lamp" /></p>
+<p><em>Figure 1. Generic cross-section; schematic, not the EXOhSPEC
+optical layout or a photograph.</em></p>
+<p>A potential difference sustains a discharge in low-pressure argon.
+Positive Ar ions bombard the thorium-bearing cathode, releasing Th atoms
+by sputtering. Collisions excite atoms and ions; radiative decay
+produces discrete photons. Light exits through the window and enters the
+spectrograph. In an emission spectrum these transitions appear as bright
+lines; in stellar absorption spectra cooler material removes light at
+particular wavelengths, leaving dark lines in a continuum. Th I and Ar I
+denote neutral atoms; Th II and Ar II denote singly ionised atoms.</p>
+<p><img src="assets/concept-thar-emission-process.png"
+alt="Schematic of sputtering, excitation and radiative decay" /></p>
+<p><em>Figure 2. Three physical steps. Th* denotes an excited atom; the
+energy levels are schematic.</em></p>
+<p>For upper and lower energy levels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>u</mi></msub><annotation encoding="application/x-tex">E_u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>l</mi></msub><annotation encoding="application/x-tex">E_l</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>u</mi></msub><mo>−</mo><msub><mi>E</mi><mi>l</mi></msub><mo>=</mo><mi>h</mi><mi>ν</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><msub><mi>λ</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi></mrow></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>ν</mi><mo accent="true">̃</mo></mover><mo>=</mo><mfrac><mn>1</mn><msub><mi>λ</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi></mrow></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ E_u-E_l=h\nu=\frac{hc}{\lambda_{\mathrm{vac}}},\qquad
+ \tilde\nu=\frac{1}{\lambda_{\mathrm{vac}}}.
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+is Planck’s constant,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+is the speed of light and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ν</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\tilde\nu</annotation></semantics></math>
+is the vacuum wavenumber. For example, a photon of 500 nm has energy
+approximately 2.48 eV. The line’s wavelength is fixed by the transition,
+but the recorded intensity depends on excited-state population,
+transition probability, discharge conditions, optical throughput and
+detector response. For an optically thin line, the emitted power is
+proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>u</mi></msub><msub><mi>A</mi><mrow><mi>u</mi><mi>l</mi></mrow></msub><mi>h</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">N_u A_{ul}h\nu</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>u</mi></msub><annotation encoding="application/x-tex">N_u</annotation></semantics></math>
+is the upper-level population and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>u</mi><mi>l</mi></mrow></msub><annotation encoding="application/x-tex">A_{ul}</annotation></semantics></math>
+is its spontaneous transition probability.</p>
+<p>Thorium provides a rich set of well-characterised transitions. Argon
+is the discharge gas and supplies its own spectral lines;
+pressure-dependent shifts and strong or blended features warrant care.
+The NIST atlas and the HARPS line list of Lovis &amp; Pepe (2007) are
+useful references, but their relative strengths are not a prediction of
+the observed EXOhSPEC intensity.</p>
+<p><img src="assets/thar-visible-reference-lines.png"
+alt="Selected reference wavelengths for neutral and singly ionised Th and Ar" /></p>
+<p><em>Figure 3. Selected NIST reference lines, not identifications of
+the measured detector spots. Strengths are separately normalised for Th
+and Ar.</em></p>
+<h3 id="why-wavelength-calibration-matters-in-astronomy">Why wavelength
+calibration matters in astronomy</h3>
+<p>An echelle grating separates wavelengths into orders. With the usual
+in-plane reflection convention, the grating equation is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>λ</mi><mo>=</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>sin</mo><mi>α</mi><mo>+</mo><mo>sin</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+m\lambda=d(\sin\alpha+\sin\beta),
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+denotes diffraction order,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+the groove spacing, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math>
+the incidence and diffraction angles. A real instrument also includes
+cross-dispersion and camera distortion. Once spectral orders are traced
+and reference lines matched, a polynomial in scaled detector coordinate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and order may describe the dispersion:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>p</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>q</mi></munderover><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>T</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>T</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lambda(u,m)=\sum_{i=0}^{p}\sum_{j=0}^{q}a_{ij}T_i(u)T_j(v_m).
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>
+denotes a Chebyshev polynomial and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>m</mi></msub><annotation encoding="application/x-tex">v_m</annotation></semantics></math>
+is a scaled order coordinate. This is an example model, not a fitted
+EXOhSPEC solution. Validation would require independent line matches,
+consistent air/vacuum wavelengths, uncertainties and held-out residuals.
+The displayed X and Y directions are not celestial north and south.
+Neither a horizontal nor a vertical axis, nor either sign along an
+order, can be assigned from the display alone.</p>
+<p>The non-relativistic Doppler relation connects wavelength errors to
+apparent velocity, and resolving power is defined using a spectral
+resolution element:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>v</mi><mo>≃</mo><mi>c</mi><mfrac><mrow><mi>Δ</mi><mi>λ</mi></mrow><mi>λ</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mo>=</mo><mfrac><mi>λ</mi><mrow><mi>Δ</mi><msub><mi>λ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta v\simeq c\frac{\Delta\lambda}{\lambda},
+\qquad R=\frac{\lambda}{\Delta\lambda_{\mathrm{res}}}.
+</annotation></semantics></math></p>
+<p>For a hypothetical 500 nm line, a 1 m/s shift corresponds to about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.67\times10^{-6}</annotation></semantics></math>
+nm. A detector displacement can only be converted to velocity when the
+local dispersion is known, through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>λ</mi><mo>≃</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>∂</mi><mi>λ</mi><mi>/</mi><mi>∂</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msub><mi>Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta\lambda\simeq(\partial\lambda/\partial x)_m\Delta x</annotation></semantics></math>.
+This is why calibration matters for stellar radial velocities, exoplanet
+searches and quantitative spectroscopy of astronomical objects. A
+two-dimensional spot width alone does not give resolving power.</p>
+<h2 id="data">Observations</h2>
+<p>The study uses two distinct observational sets:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data set</th>
+<th>Material</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exposure ladder</td>
+<td>Four FITS frames: 30, 60, 120 and 180 s</td>
+<td>Response, near-ceiling pixels, registration and exposure choice</td>
+</tr>
+<tr class="even">
+<td>Long sequence</td>
+<td>546 exposures of 53 s each; 108 tracked features</td>
+<td>Temporal profile and centroid behaviour</td>
+</tr>
+<tr class="odd">
+<td>Long-sequence stacks</td>
+<td>182 accepted registered contributors, split into two sets of 91</td>
+<td>Cross-half feature detection and model validation</td>
+</tr>
+<tr class="even">
+<td>Native subsets</td>
+<td>30 sampled cutout epochs; eight full-frame native snapshots</td>
+<td>Shape and aperture sensitivity; quality screening</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/detector-orientation.png"
+alt="Measured detector format in normalized display coordinates" /></p>
+<p><em>Figure 4. Measured HDR detector derivative in arbitrary
+normalised display coordinates; no wavelength direction has been
+assigned. A dispersion trace could be horizontal, vertical, inclined or
+curved in the displayed image. Wavelength also changes between
+orders.</em></p>
+<p>The long sequence yielded 58,870 accepted elliptical-Gaussian fits
+from 108 features; 107 meet a 90% coverage requirement. The two
+registered half-stacks contain disjoint exposure groups from the same
+run. The native subsets are not independent observing runs. The
+reconstructed FITS archive passed SHA-256 and ZIP validation, and all 13
+FITS files matched the supplied manifest. Raw frames, headers,
+individual long-sequence coordinates, exact detector geometry and
+laboratory details are not published.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="background-signal-and-line-profiles">Background, signal and line
+profiles</h3>
+<p>I use the local background
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+to separate the feature from its surroundings. A robust scatter estimate
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1.4826</mn><mspace width="0.167em"></mspace><mo>median</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>−</mo><mo>median</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\hat\sigma=1.4826\,\operatorname{median}(|I_i-\operatorname{median}(I)|).
+</annotation></semantics></math></p>
+<p>For pixels in an aperture
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒜</mi><annotation encoding="application/x-tex">\mathcal A</annotation></semantics></math>,
+signed background-subtracted flux and centroid are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>𝒜</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>I</mi><mi>i</mi></msub><mo>−</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>𝒜</mi></mrow></munder><msub><mi>x</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>I</mi><mi>i</mi></msub><mo>−</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>F</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ F=\sum_{i\in\mathcal A}(I_i-B),\qquad
+ \bar x=\frac{\sum_{i\in\mathcal A}x_i(I_i-B)}{F}.
+</annotation></semantics></math></p>
+<p>The same expression gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar y</annotation></semantics></math>.
+Moments, fitted widths and ellipticity screen weak, asymmetric,
+undersampled or contaminated candidates, but do not uniquely identify
+blends. In rotated principal coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>,
+the elliptical Gaussian and Moffat models are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>B</mi><mo>+</mo><mi>A</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msup><mi>u</mi><mn>2</mn></msup><msubsup><mi>σ</mi><mi>u</mi><mn>2</mn></msubsup></mfrac><mo>+</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msubsup><mi>σ</mi><mi>v</mi><mn>2</mn></msubsup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+ G=B+A\exp\left[-\tfrac12\left(\frac{u^2}{\sigma_u^2}+\frac{v^2}{\sigma_v^2}\right)\right],
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>B</mi><mo>+</mo><mi>A</mi><msup><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><mfrac><msup><mi>u</mi><mn>2</mn></msup><msup><mi>a</mi><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>b</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>−</mi><mi>β</mi></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>β</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ M=B+A\left[1+\frac{u^2}{a^2}+\frac{v^2}{b^2}\right]^{-\beta},\quad\beta&gt;0.
+</annotation></semantics></math></p>
+<p>The Gaussian FWHM in one principal direction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><mrow><mn>2</mn><mo>ln</mo><mn>2</mn></mrow></msqrt><mspace width="0.167em"></mspace><mi>σ</mi></mrow><annotation encoding="application/x-tex">2\sqrt{2\ln2}\,\sigma</annotation></semantics></math>;
+the Moffat FWHM along its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+axis is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><msqrt><mrow><msup><mn>2</mn><mrow><mn>1</mn><mi>/</mi><mi>β</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">2a\sqrt{2^{1/\beta}-1}</annotation></semantics></math>.
+The wing-bearing Moffat may better describe profiles, but a more
+flexible fit must predict held-out observations before being preferred.
+Equivalent moment widths used in the full-frame screening and fitted
+Gaussian widths are different estimators.</p>
+<h3 id="exposure-and-validation">Exposure and validation</h3>
+<p>A signal-rate estimator is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">S=(I-B)/t</annotation></semantics></math>,
+with exposure time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+The high-dynamic-range (HDR) method takes the longest eligible exposure
+per pixel within the chosen 60,000 ADU selection ceiling. The ceiling is
+an operational threshold, not a measured detector-linearity limit.</p>
+<p>I compare integrated response on a common unsaturated mask, use phase
+correlation to estimate translations, and test centroid recovery from
+known injected centres. In the longer sequence, the coefficient of
+variation and root-mean-square error are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo>=</mo><mn>100</mn><mfrac><mi>s</mi><mover><mi>q</mi><mo accent="true">‾</mo></mover></mfrac><mi>%</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>q</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{CV}=100\frac{s}{\bar q}\%,\qquad
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(q_i-\hat q_i)^2}.
+</annotation></semantics></math></p>
+<p>For sampled centroid motion, adjacent block averages at duration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+give an overlapping Allan amplitude</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi mathvariant="normal">A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">⟨</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">⟩</mo></mrow></mrow></msqrt><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm A}(\tau)=\sqrt{\tfrac12\left\langle(\bar x_{k+1}-\bar x_k)^2\right\rangle},
+</annotation></semantics></math></p>
+<p>where two adjacent equal-duration blocks are compared for each
+eligible overlapping window. All displacement measures remain in
+detector pixels.</p>
+<p>For the full-frame study, a difference of Gaussian filters (1.2 and 4
+px) finds local-contrast maxima; the contrast uses the tile median and
+MAD rather than calibrated photon-noise S/N. Matching uses mutual
+nearest neighbours within 1.5 px. Negative maxima and position-offset
+controls test whether recurrence alone is sufficient. Native screening
+adds isolation, local contrast, centroid, covariance, width and ceiling
+criteria. Details and exact gates are in the linked reproducibility
+notes.</p>
+<h2 id="results">Results</h2>
+<h3 id="exposure-ladder-and-centroid-recovery">Exposure ladder and
+centroid recovery</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Exposure</th>
+<th style="text-align: right;">Background (ADU)</th>
+<th style="text-align: right;">Bright pixels</th>
+<th style="text-align: right;">Pixels ≥60,000 ADU</th>
+<th style="text-align: right;">Relative signal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">30 s</td>
+<td style="text-align: right;">502</td>
+<td style="text-align: right;">6,267</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">60 s</td>
+<td style="text-align: right;">504</td>
+<td style="text-align: right;">10,906</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1.980</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">120 s</td>
+<td style="text-align: right;">505</td>
+<td style="text-align: right;">17,998</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">4.012</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">180 s</td>
+<td style="text-align: right;">508</td>
+<td style="text-align: right;">26,132</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">5.841</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/detector-diagnostics.png"
+alt="Detector response and exposure diagnostics" /></p>
+<p><em>Figure 5. Measurements from the four exposures.</em></p>
+<p>The common unsaturated response has through-origin
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.999276</mn></mrow><annotation encoding="application/x-tex">R^2=0.999276</annotation></semantics></math>
+and a maximum fractional residual of 1.994%. Maximum estimated
+translation relative to the 120 s frame is 0.071 px under a
+translation-only estimator. The 180 s frame reveals more structure but
+has 61.3% more near-ceiling pixels than the 120 s frame. I treat 120 s
+as a practical compromise for this particular ladder, not a universal
+exposure prescription.</p>
+<p><img src="assets/measured-line-candidates-120s.png"
+alt="Measured features L01 to L24 in the 120 s frame" /></p>
+<p><em>Figure 6. Detector identifiers L01–L24; they are not atomic
+identifications.</em></p>
+<p>In 24,000 seeded isolated-Gaussian injections based on the relative
+strengths of those 24 candidates, the HDR estimator improved synthetic
+centroid recovery:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Cohort</th>
+<th style="text-align: right;">Fixed 180 s RMSE (px)</th>
+<th style="text-align: right;">Pixelwise HDR RMSE (px)</th>
+<th style="text-align: right;">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All</td>
+<td style="text-align: right;">0.008338</td>
+<td style="text-align: right;">0.004675</td>
+<td style="text-align: right;">43.9% lower</td>
+</tr>
+<tr class="even">
+<td>Strong</td>
+<td style="text-align: right;">0.012954</td>
+<td style="text-align: right;">0.002086</td>
+<td style="text-align: right;">83.9% lower</td>
+</tr>
+<tr class="odd">
+<td>Faint</td>
+<td style="text-align: right;">0.005834</td>
+<td style="text-align: right;">0.005834</td>
+<td style="text-align: right;">Unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>This is a controlled <strong>simulation</strong>, not an on-sky
+measurement. See <a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/CENTROID_RECOVERY_STUDY.md">injection
+design and results</a>.</p>
 
-    <main id="main">
-      <article>
-        <header class="paper-header" id="top">
-          <div class="report-kicker">Technical report · Data release 0.3 · September 2026</div>
-          <div class="paper-grid">
-            <div>
-              <h1>Thorium-argon spectral lines: emission physics and a measured example</h1>
-              <p class="authors">Biswajit Jana · educational spectroscopy report</p>
-              <p class="affiliation">University of Hertfordshire · Exoplanet high-resolution spectroscopy</p>
-              <a class="pdf-link" href="exohspec-thar-detector-study.pdf">Download the expanded technical report (PDF)</a>
-            </div>
-            <dl class="metadata">
-              <div><dt>Instrument</dt><dd>EXOhSPEC</dd></div>
-              <div><dt>Detector</dt><dd>ZWO CMOS family</dd></div>
-              <div><dt>Source</dt><dd>Th-Ar hollow-cathode lamp</dd></div>
-              <div><dt>Exposure set</dt><dd>30, 60, 120, 180 s</dd></div>
-              <div><dt>Analysis domain</dt><dd>Detector coordinates</dd></div>
-            </dl>
-          </div>
-          <section class="abstract" aria-labelledby="abstract-title">
-            <h2 id="abstract-title">Abstract</h2>
-            <p>
-              During practical work on the EXOhSPEC project, several thorium-argon lamp spectra were recorded. The striking field of bright features prompted a simple question: what are these lines, how does a Th-Ar lamp produce them, and why are they useful in astronomy? This report grew from that curiosity. It explains hollow-cathode emission, the difference between emission and absorption, thorium and argon charge states, line profiles, applications, and the path from a two-dimensional FITS image to a wavelength-calibrated spectrum. The recorded frames are used as a real example, not as a claim of completed wavelength calibration.
-            </p>
-          </section>
-          <figure class="concept-hero">
-            <img src="assets/concept-thar-lamp.png" width="1692" height="929" alt="Conceptual illustration of a glowing thorium-argon hollow-cathode lamp feeding light into a generic spectrograph slit." />
-            <figcaption><b>Conceptual overview.</b> AI-generated educational illustration of a hollow-cathode lamp and spectrograph entrance. It is not a photograph, engineering drawing, or representation of the private EXOhSPEC laboratory layout.</figcaption>
-          </figure>
-        </header>
+<div class="web-only" id="spectrum">
+<h3>Explore one measured detector band</h3>
+<figure>
+<div class="spectrum-controls" role="group" aria-label="Select exposure plotted">
+<button data-series="30 s" aria-pressed="false">30 s</button>
+<button data-series="60 s" aria-pressed="false">60 s</button>
+<button data-series="120 s" aria-pressed="false">120 s</button>
+<button data-series="180 s" aria-pressed="false">180 s</button>
+<button data-series="HDR" class="active" aria-pressed="true">HDR</button>
+</div>
+<svg id="spectrum-chart" role="img" aria-labelledby="chart-title chart-desc" viewBox="0 0 1000 420">
+<title id="chart-title">Representative detector-space profile</title>
+<desc id="chart-desc">Asinh-scaled relative signal rate versus normalized detector coordinate, not wavelength.</desc>
+</svg>
+<p class="chart-note"><b id="series-label">HDR</b> · Asinh-scaled relative signal rate; not calibrated wavelength.</p>
+<noscript><p>JavaScript is required for the exposure selector.</p></noscript>
+<img loading="lazy" src="assets/representative-profiles.png" alt="Three measured profiles on normalized detector axes">
+<figcaption>Static measured profiles: the display scaling reveals weak peaks but is not a flux measurement.</figcaption>
+</figure>
+</div>
+<h3 id="stability-across-the-long-sequence">Stability across the long
+sequence</h3>
+<p>Among 107 high-coverage features, median fitted equivalent Gaussian
+FWHM is 3.759 px; median temporal width CV is 1.679% and median
+ensemble-normalised flux CV is 2.053%. Width and normalised-flux
+variability rankings agree between temporal halves (Spearman
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.9994</mn></mrow><annotation encoding="application/x-tex">\rho=0.9994</annotation></semantics></math>
+and 0.9906).</p>
+<p>For two disjoint spatially stratified feature groups, evaluated on
+the later 273 epochs, the Y group Allan amplitude at 16.02 min is
+0.02374 px, compared with a group-difference amplitude of 0.00175 px.
+This indicates largely shared motion, not an absolute RV precision or an
+independent laboratory repeat.</p>
+<p><img src="research/ensemble-allan/ensemble_allan.svg"
+alt="Disjoint-feature Allan stability" /></p>
+<p><em>Figure 7. Detector stability versus averaging duration, medians
+over 20 partitions of the same held-out sequence; bands indicate
+partition sensitivity.</em></p>
+<p><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/TEMPORAL_PROFILE_STUDY.md">Temporal methods</a> · <a
+href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/ENSEMBLE_ALLAN_STUDY.md">Allan analysis</a></p>
 
-        <section class="results-strip" aria-label="Principal findings">
-          <div><strong>120 s</strong><span>recommended single frame</span></div>
-          <div><strong>0.9993</strong><span>response linearity R²</span></div>
-          <div><strong>≤ 2.0%</strong><span>maximum fit residual</span></div>
-          <div><strong>0.071 px</strong><span>largest estimated shift</span></div>
-        </section>
-
-        <section class="paper-section" id="data" aria-labelledby="data-title">
-          <div class="section-number">1</div>
-          <div class="section-body">
-            <h2 id="data-title">The measured two-dimensional spectral format</h2>
-            <p class="lead">
-              The stretch below is intentionally stronger than a conventional linear display. It exposes faint features, structured background, bright cores, and the geometry of the recorded format on the same panel.
-            </p>
-            <div class="prose">
-              <h3>What the camera records</h3>
-              <p>An echelle exposure is not initially a familiar one-dimensional graph. The detector receives many curved spectral orders at once. Position along an order is the dispersion coordinate; displacement between neighbouring orders is the cross-dispersion coordinate. Each compact bright spot is the two-dimensional image of a narrow lamp feature convolved with the spectrograph line-spread function and detector sampling.</p>
-              <p>The broad pale region visible in the 120 s/HDR display is diffuse detector illumination rather than a newly identified atomic feature. Possible contributors include scattered light, order wings, reflections, and spatially varying background. The public analysis measures and subtracts a robust global pedestal, but a final extraction should fit a local two-dimensional inter-order background rather than treating the diffuse component as signal.</p>
-            </div>
-            <figure class="figure wide-figure">
-              <img src="assets/detector-orientation.png" width="2375" height="1292" alt="Landscape orientation of the measured EXOhSPEC thorium-argon spectral format with arrows showing provisional dispersion and cross-dispersion directions." />
-              <figcaption><b>Figure 1.</b> Zoomed-out landscape presentation of the measured detector format. Dispersion runs along a traced order; cross-dispersion separates neighbouring orders. This is a display rotation, and the sign of increasing wavelength remains unassigned until trace and line matching are validated.</figcaption>
-            </figure>
-            <figure class="figure">
-              <img src="assets/annotated-detector-map.png" width="1615" height="2052" alt="Annotated high-contrast EXOhSPEC thorium-argon detector image showing emission-line images, high-signal features, background structure, and candidate echelle traces." />
-              <figcaption><b>Figure 2.</b> A reading guide drawn directly on the measured detector data. The annotations describe detector morphology only; trace numbering and wavelengths await calibration.</figcaption>
-            </figure>
-            <figure class="figure wide-figure">
-              <img src="assets/measured-line-candidates-120s.png" width="2508" height="1444" loading="lazy" alt="Measured 120-second EXOhSPEC thorium-argon detector frame with 24 strong emission-feature candidates labelled L01 through L24." />
-              <figcaption><b>Figure 2a.</b> Python-selected features marked directly on the 120 s FITS data. L01–L24 are reproducible detector-feature identifiers, not thorium/argon names. Their normalized positions and relative peak signals are available in the project data table.</figcaption>
-            </figure>
-            <figure class="figure wide-figure">
-              <img src="assets/measured-blue-red-status.png" width="2508" height="1557" loading="lazy" alt="Measured thorium-argon format with its dispersion direction and two possible mirror assignments for the violet-blue and red ends." />
-              <figcaption><b>Figure 2b.</b> Blue/red calibration status. The image fixes the dispersion axis, but the FITS header contains no wavelength solution and therefore does not determine which end is blue. One known line/order match is required to choose between the two displayed senses.</figcaption>
-            </figure>
-            <figure class="figure dark-figure">
-              <div class="figure-toolbar" role="group" aria-label="Select detector image">
-                <button class="image-choice active" data-image="assets/hdr-spectrum.webp" data-caption="HDR relative signal-rate composite" aria-pressed="true">HDR composite</button>
-                <button class="image-choice" data-image="assets/spectral-format.webp" data-caption="Measured 120 second frame" aria-pressed="false">120 s frame</button>
-              </div>
-              <img id="detector-image" src="assets/hdr-spectrum.webp" width="1080" height="1500" alt="High-contrast monochrome view of the cropped thorium-argon detector format, with hundreds of bright emission features." />
-              <figcaption><b>Figure 3.</b> <span id="detector-caption">HDR relative signal-rate composite</span>. The image is a privacy-reviewed crop with an asinh display stretch. Bright points are measured detector features; they are not yet atomic identifications.</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section class="paper-section" id="spectrum" aria-labelledby="spectrum-title">
-          <div class="section-number">2</div>
-          <div class="section-body">
-            <h2 id="spectrum-title">Interactive detector-space spectrum</h2>
-            <p class="lead">
-              A representative band is summed across its spatial width and plotted as relative signal rate. Change exposure to examine how faint peaks emerge and bright peaks approach the detector ceiling.
-            </p>
-            <figure class="figure plot-figure">
-              <div class="spectrum-controls" role="group" aria-label="Select exposure plotted">
-                <button data-series="30 s" aria-pressed="false">30 s</button>
-                <button data-series="60 s" aria-pressed="false">60 s</button>
-                <button data-series="120 s" aria-pressed="false">120 s</button>
-                <button data-series="180 s" aria-pressed="false">180 s</button>
-                <button data-series="HDR" class="active" aria-pressed="true">HDR</button>
-              </div>
-              <div class="chart-wrap">
-                <svg id="spectrum-chart" role="img" aria-labelledby="chart-title chart-desc" viewBox="0 0 1000 420">
-                  <title id="chart-title">Representative detector-space thorium-argon profile</title>
-                  <desc id="chart-desc">Relative signal rate versus normalized detector coordinate. This is not a wavelength-calibrated spectrum.</desc>
-                </svg>
-              </div>
-              <div class="chart-note"><span class="line-swatch"></span><b id="series-label">HDR</b><span>asinh-scaled relative signal rate</span></div>
-              <figcaption><b>Figure 4.</b> Extracted profile from one representative detector band. The x-axis is normalized detector coordinate, not wavelength. A wavelength in angstroms would be scientifically misleading before line matching and a dispersion solution.</figcaption>
-            </figure>
-            <figure class="figure">
-              <img src="assets/representative-profiles.png" width="2090" height="1482" loading="lazy" alt="Three extracted detector-space profiles with multiple sharp emission peaks plotted on scientific axes." />
-              <figcaption><b>Figure 5.</b> Three representative bands selected for significant feature density. The lower axis is measured detector position; the upper axis names the corresponding physical parameter λ(x,m), with numerical λ values left unsolved. An asinh transform reveals weaker peaks without claiming radiometric calibration.</figcaption>
-            </figure>
-            <div class="prose">
-              <h3>How to read a peak</h3>
-              <p>A real emission feature has a centroid, width, integrated area, peak height, and local background. The centroid provides the position used by a wavelength solution; the width reflects the instrumental profile and sampling; the area is usually more robust than peak height when comparing line strength. Saturation, blends, cosmic rays, and background gradients can bias all four quantities.</p>
-              <p>The plotted intensity is asinh-scaled for visibility. That transform preserves the ordering of intensities but is nonlinear, so visual peak heights must not be used as radiometric measurements. The untransformed pixel values remain the input to quantitative calculations.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="paper-section" id="results" aria-labelledby="results-title">
-          <div class="section-number">3</div>
-          <div class="section-body">
-            <h2 id="results-title">Exposure response and stability</h2>
-            <div class="finding-grid">
-              <article><h3>Linearity</h3><p>The common unsaturated signal mask follows exposure time with <i>R</i><sup>2</sup> = 0.999276. The largest fractional departure from the through-origin model is 1.994%.</p></article>
-              <article><h3>Headroom</h3><p>Near-ceiling pixels increase monotonically: 1, 15, 75, and 121 at 30, 60, 120, and 180 s. Longer integrations gain faint features but progressively lose bright-core information.</p></article>
-              <article><h3>Registration</h3><p>Phase correlation estimates a maximum translation of 0.071 pixel relative to the 120 s frame. This is a repeatability diagnostic under a translation-only model, not a complete stability budget.</p></article>
-              <article><h3>HDR contribution</h3><p>The 180 s frame supplies most valid source pixels; 120, 60, and 30 s frames replace 49, 57, and 14 source-mask pixels respectively where longer integrations approach the adopted ceiling.</p></article>
-            </div>
-            <figure class="figure">
-              <img src="assets/detector-diagnostics.png" width="2160" height="1620" loading="lazy" alt="Four quantitative plots showing detector background, visible structure, near-ceiling pixels, and linear integrated response versus exposure time." />
-              <figcaption><b>Figure 6.</b> Detector diagnostics. Counts use a common privacy-safe crop except the separate full-scale diagnostic. Integrated response is evaluated on a common unsaturated source mask.</figcaption>
-            </figure>
-            <div class="table-wrap" tabindex="0" aria-label="Scrollable exposure metrics table">
-              <table>
-                <caption>Table 1. Exposure-level measurements</caption>
-                <thead><tr><th>Exposure</th><th>Background</th><th>Robust σ</th><th>Bright pixels</th><th>≥60,000 ADU</th><th>Integrated signal / 30 s</th></tr></thead>
-                <tbody id="metrics-table">
-                  <tr><td>30 s</td><td>502 ADU</td><td>2.97 ADU</td><td>6,267</td><td>1</td><td>1.000</td></tr>
-                  <tr><td>60 s</td><td>504 ADU</td><td>4.45 ADU</td><td>10,906</td><td>15</td><td>1.980</td></tr>
-                  <tr><td>120 s</td><td>505 ADU</td><td>4.45 ADU</td><td>17,998</td><td>75</td><td>4.012</td></tr>
-                  <tr><td>180 s</td><td>508 ADU</td><td>4.45 ADU</td><td>26,132</td><td>121</td><td>5.841</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figure class="figure compact-figure">
-              <img src="assets/registration-shifts.png" width="1710" height="864" loading="lazy" alt="Bar chart of estimated x and y translations for each exposure relative to the 120 second frame." />
-              <figcaption><b>Figure 7.</b> Translation estimates from phase correlation after four-pixel block averaging. Sub-pixel values should be interpreted as algorithmic estimates, not metrology-grade uncertainties.</figcaption>
-            </figure>
-            <div class="prose">
-              <h3>Controlled centroid injection–recovery</h3>
-              <p>A seeded experiment injects known sub-pixel centroids for all 24 published feature strengths, 1,000 times per feature. It compares fixed 120 s, fixed 180 s, longest-unsaturated, and pixelwise-HDR estimators on the same 24,000 realizations.</p>
-            </div>
-            <div class="finding-grid">
-              <article><h3>Strong features</h3><p>Pixelwise HDR reduces centroid RMSE from 0.012954 pixel to 0.002086 pixel relative to fixed 180 s: an 83.9% reduction.</p></article>
-              <article><h3>All features</h3><p>Across all 24 feature strengths, RMSE falls from 0.008338 pixel to 0.004675 pixel, a 43.9% reduction.</p></article>
-              <article><h3>Faint guardrail</h3><p>The faint-feature HDR/fixed-180 RMSE ratio is 1.000, so the predeclared no-material-degradation guardrail passes.</p></article>
-              <article><h3>Inference boundary</h3><p>This validates a synthetic detector estimator. It is not a wavelength solution, atomic identification, or instrument radial-velocity precision.</p></article>
-            </div>
-            <div class="table-wrap" tabindex="0" aria-label="Scrollable centroid recovery table">
-              <table>
-                <caption>Table 2. Seeded centroid recovery results</caption>
-                <thead><tr><th>Feature band</th><th>Estimator</th><th>Injections</th><th>Bias (px)</th><th>RMSE (px)</th></tr></thead>
-                <tbody>
-                  <tr><td>Strong</td><td>Fixed 180 s</td><td>7,000</td><td>-0.002136</td><td>0.012954</td></tr>
-                  <tr><td>Strong</td><td>Pixelwise HDR</td><td>7,000</td><td>-0.000021</td><td>0.002086</td></tr>
-                  <tr><td>Faint</td><td>Fixed 180 s</td><td>12,000</td><td>-0.000043</td><td>0.005834</td></tr>
-                  <tr><td>Faint</td><td>Pixelwise HDR</td><td>12,000</td><td>-0.000043</td><td>0.005834</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/CENTROID_RECOVERY_STUDY.md">Read the complete design, hypothesis, limitations, and machine-readable evidence.</a></p>
-          </div>
-        </section>
-
-        <section class="paper-section" id="physics" aria-labelledby="physics-title">
-          <div class="section-number">4</div>
-          <div class="section-body prose">
-            <h2 id="physics-title">Why a thorium-argon lamp works</h2>
-            <figure class="figure">
-              <img src="assets/concept-thar-emission-process.png" width="1776" height="887" loading="lazy" alt="Conceptual process illustration showing argon ions bombarding a thorium cathode, sputtered atoms, excitation, and discrete emitted photons." />
-              <figcaption><b>Figure 8.</b> AI-generated conceptual illustration of the discharge process. Argon ions sustain the discharge and bombard the cathode; sputtered thorium and argon species are excited; radiative relaxation emits photons at discrete energies. The illustration is explanatory, not a literal lamp cross-section or measured result.</figcaption>
-            </figure>
-            <figure class="figure">
-              <img src="assets/emission-vs-absorption.png" width="2090" height="1292" loading="lazy" alt="Conceptual scientific plots comparing narrow emission peaks against absorption dips in a continuum." />
-              <figcaption><b>Figure 9.</b> Conceptual distinction between emission and absorption. Th-Ar is an emission calibration source: its lamp adds narrow bright features. A stellar absorption spectrum instead removes intensity from a continuum. The wavelengths in this teaching diagram are illustrative and are not measured EXOhSPEC line assignments.</figcaption>
-            </figure>
-            <figure class="figure">
-              <img src="assets/thar-visible-reference-lines.png" width="2492" height="1546" loading="lazy" alt="Species-coded NIST reference sticks for prominent Th I, Th II, Ar I, and Ar II lines between 380 and 750 nanometres, with a violet-blue to red wavelength band." />
-              <figcaption><b>Figure 10.</b> Selected prominent NIST reference lines across the visible range. Thorium and argon are separated so their contributions can be read directly. The left side is violet/blue and the right side is red. Strengths are normalized within each species panel and do not predict this lamp's measured brightness.</figcaption>
-            </figure>
-            <h3>Hollow-cathode emission</h3>
-            <p>An electrical discharge in low-pressure argon creates energetic ions and electrons. Ion bombardment releases thorium from the cathode by sputtering; collisions excite neutral and ionized species. Radiative de-excitation then produces narrow emission features. The pattern acts as a ruler only when detector centroids are matched to independently measured reference wavelengths.</p>
-            <h3>From energy levels to a line forest</h3>
-            <p>Atoms and ions possess quantized electronic energy levels. A transition from an upper level of energy E<sub>u</sub> to a lower level E<sub>l</sub> releases a photon with E<sub>u</sub> − E<sub>l</sub> = hν = hc/λ. Thorium has a complicated electronic structure and therefore a very large number of allowed transitions. On an echelle detector those wavelengths are redistributed into many orders, producing the dense field of compact features seen in the FITS frame.</p>
-            <p>“Th I”, “Th II”, and “Th III” denote neutral, singly ionized, and doubly ionized thorium; the corresponding argon notation is Ar I, Ar II, and Ar III. These labels describe charge state, not line strength. A bright line is not automatically argon and a faint line is not automatically thorium.</p>
-            <h3>Why thorium is useful</h3>
-            <p>Thorium produces a dense optical line spectrum. NIST Standard Reference Database 161 includes reference wavelengths for more than 20,000 Th I, Th II, and Th III features, drawing on high-resolution Fourier-transform measurements. The dominant terrestrial isotope, <sup>232</sup>Th, has a 1.40 × 10<sup>10</sup> year half-life; its dominance reduces the isotopic complexity encountered in many other elements.</p>
-            <h3>Why argon is present</h3>
-            <p>Argon sustains the discharge and produces additional Ar I, Ar II, and Ar III features. Some argon lines can be extremely strong, which helps acquisition but creates dynamic-range and contamination problems. The exposure ladder demonstrates that conflict directly: sensitivity to faint structure improves while bright cores approach full scale.</p>
-            <h3>Why line intensities are not universal</h3>
-            <p>Relative intensity depends on lamp current, pressure, cathode condition, temperature, ageing, spectrograph throughput, blaze response, detector sensitivity, and exposure time. NIST therefore advises caution when comparing intensities measured under different operating conditions. Reference wavelength is the calibration quantity; apparent brightness is mainly a selection and quality-control quantity.</p>
-            <p><b>Blue side versus red side.</b> Wavelength increases from the violet/blue side toward the red side in Figure 10. Both thorium and argon occur across the visible interval, so colour alone cannot identify the emitting element. Agreement with a laboratory reference wavelength identifies the species; Th I, Th II, Ar I, and Ar II state the element and ionization stage.</p>
-            <h3>Blends, saturation, and line-shape effects</h3>
-            <p>Two transitions closer than the instrument can resolve form a blend whose measured centroid depends on their relative strengths. A saturated core can flatten or broaden and shift a fitted centre. Scattered light raises the local baseline, while an asymmetric line-spread function can pull a simple Gaussian centroid. Calibration pipelines reject or model these cases rather than forcing every visible peak into the solution.</p>
-            <h3>Abundance and availability</h3>
-            <p>Thorium is naturally distributed through crustal minerals rather than being an artificial laboratory element. USGS estimates about 10.5 mg kg<sup>-1</sup> in the upper continental crust, with monazite an important source mineral. Argon is far more accessible: NOAA gives 0.934% by volume in dry air, and atmospheric argon is about 99.6% <sup>40</sup>Ar. Geological abundance does not determine spectral usefulness; the relevant properties are line density, wavelength accuracy, intensity distribution, and stability.</p>
-            <h3>Astronomical applications</h3>
-            <p>Th-Ar exposures establish an absolute wavelength scale, monitor instrumental drift, support radial-velocity measurements, and diagnose spectral-format changes. In exoplanet spectroscopy, an apparent Doppler shift is meaningful only if detector motion and wavelength calibration are controlled well below the stellar signal being sought. Modern systems may combine Th-Ar absolute anchors with dense Fabry-Perot references or laser-frequency combs.</p>
-            <aside class="science-note"><b>How to read the two kinds of figure.</b> Figure 10 is a wavelength-labelled atomic reference guide. Figures 1–7 are derived from the supplied detector images. The reference guide explains which thorium and argon transitions exist; the measured images show where light fell on this detector.</aside>
-          </div>
-        </section>
-
-        <section class="paper-section" id="methods" aria-labelledby="methods-title">
-          <div class="section-number">5</div>
-          <div class="section-body prose">
-            <h2 id="methods-title">Methods, assumptions, and boundary of inference</h2>
-            <ol class="method-list">
-              <li><b>Safe ingestion.</b> The two-dimensional primary image is memory-mapped. Only exposure time is permitted into public metadata; raw headers and exact detector geometry are not serialized.</li>
-              <li><b>Background.</b> The median of a sparse full-frame sample estimates the pedestal. Scatter is 1.4826 times the median absolute deviation.</li>
-              <li><b>Public crop.</b> Bright-pixel coordinate percentiles reject isolated events and define a padded region. Published axes are normalized.</li>
-              <li><b>Response mask.</b> A common mask is formed from the 180 s signal-rate image, dilated to capture the local point-spread footprint, and restricted to pixels below 55,000 ADU in every exposure.</li>
-              <li><b>Linearity.</b> Pedestal-subtracted counts inside that mask are summed and fitted through the origin against exposure time.</li>
-              <li><b>Registration.</b> Log-transformed, block-averaged images are compared by phase correlation. The model tests translation only; rotation, scale, and local distortion are not estimated.</li>
-              <li><b>HDR.</b> For each pixel, the longest exposure below 60,000 ADU is converted to relative ADU s<sup>-1</sup>. Shorter exposures replace near-ceiling values.</li>
-              <li><b>Feature finding.</b> Local maxima are ranked after mild Gaussian smoothing. The displayed catalogue is capped at the 500 strongest morphological candidates and is explicitly not an atomic line list.</li>
-            </ol>
-            <aside class="equation" aria-label="HDR estimator equation">
-              <span>R(x,y) = [I<sub>t*</sub>(x,y) - B<sub>t*</sub>] / t*</span>
-              <small>where t* is the longest exposure satisfying I<sub>t*</sub> &lt; 60,000 ADU</small>
-            </aside>
-            <h3>The wavelength coordinate used here</h3>
-            <p>The measured plots use normalized detector position. Figure 5 also shows the wavelength parameter λ(x,m) above the profiles to make the intended physical coordinate explicit, where x is position along an order and m is order number. Numerical wavelengths are left blank because these FITS files do not contain a validated pixel-to-wavelength solution.</p>
-          </div>
-        </section>
-
-        <section class="paper-section" id="interpretation" aria-labelledby="interpretation-title">
-          <div class="section-number">6</div>
-          <div class="section-body prose">
-            <h2 id="interpretation-title">What the Python analysis adds</h2>
-            <p>The supplied FITS frames were read and analysed directly in Python. The code applies FITS scaling, measures a robust background, counts bright and near-ceiling pixels, compares integrated unsaturated response with exposure time, estimates frame-to-frame translation, constructs a high-dynamic-range signal-rate image, detects candidate features, and extracts the three profiles plotted in Figure 5.</p>
-            <div class="finding-grid">
-              <article><h3>Background</h3><p>The robust detector pedestal rises only from 502 to 508 ADU across the four exposures.</p></article>
-              <article><h3>Visible structure</h3><p>Pixels more than 100 ADU above the pedestal increase from 6,267 at 30 s to 26,132 at 180 s.</p></article>
-              <article><h3>Bright cores</h3><p>Pixels at or above the adopted 60,000 ADU diagnostic level rise from 1 to 121 as exposure increases.</p></article>
-              <article><h3>Stability</h3><p>The largest phase-correlation translation relative to 120 s is 0.071 native pixel under the stated model.</p></article>
-            </div>
-            <p>These measurements explain why the largest peaks dominate the display while much smaller fluctuations remain visible close to the baseline. The asinh presentation compresses dynamic range for viewing; the numerical analysis itself uses linear detector values.</p>
-          </div>
-        </section>
-
-        <section class="paper-section" id="references" aria-labelledby="references-title">
-          <div class="section-number">7</div>
-          <div class="section-body references">
-            <h2 id="references-title">References and data provenance</h2>
-            <ol>
-              <li>Lhospice, E. et al. (2019). <a href="https://uhra.herts.ac.uk/id/eprint/14227/1/20190626_ProcSPIE_EXOhSPEC_V3.pdf">EXOhSPEC folded design optimization and performance estimation</a>. Proceedings of SPIE.</li>
-              <li>University of Hertfordshire. <a href="https://star.herts.ac.uk/exohspec/">EXOhSPEC project page</a>.</li>
-              <li>Nave, G. et al. <a href="https://www.nist.gov/pml/spectrum-th-ar-hollow-cathode-lamps">Spectrum of Th-Ar Hollow Cathode Lamps</a>. NIST SRD 161, DOI 10.18434/T4S01V.</li>
-              <li>NIST. <a href="https://www.nist.gov/pml/spectrum-th-ar-hollow-cathode-lamps/spectrum-th-ar-hollow-cathode-lamps-line-lists">SRD 161 line-list provenance and Ritz-wavelength guidance</a>.</li>
-              <li>NIST. <a href="https://physics.nist.gov/asd">Atomic Spectra Database</a>. Source of the selected visible-range Th I, Th II, Ar I, and Ar II reference wavelengths in Figure 10.</li>
-              <li>Redman, S. L., Nave, G. &amp; Sansonetti, C. J. (2014). <a href="https://doi.org/10.1088/0067-0049/211/1/4">The Spectrum of Thorium from 250 nm to 5500 nm</a>. ApJS 211(1).</li>
-              <li>Errmann, R. et al. (2020). <a href="https://doi.org/10.1088/1538-3873/ab8783">HiFLEx: A Highly Flexible Package to Reduce Cross-dispersed Echelle Spectra</a>. PASP 132, 064504.</li>
-              <li>USGS. <a href="https://pubs.usgs.gov/sir/2017/5118/elements/Thorium/Th_txt.html">Thorium in the upper continental crust and soils</a>.</li>
-              <li>NOAA. <a href="https://prod-01-alb-www-noaa.woc.noaa.gov/jetstream/atmosphere">Composition of the dry atmosphere</a>.</li>
-              <li>CIAAW. <a href="https://ciaaw.org/thorium.htm">Atomic weight and isotopic composition of thorium</a>.</li>
-            </ol>
-          </div>
-        </section>
-
-        <section class="acknowledgement">
-          <h2>Acknowledgements</h2>
-          <p>During practical laboratory work on the EXOhSPEC project, Biswajit Jana recorded several thorium-argon spectra and became interested in understanding what the bright lines represent, how they are produced, and why they are useful. That curiosity led to the analysis and educational report presented here. The author gratefully acknowledges Prof. Hugh Jones for supervision of the EXOhSPEC work and Prof. Bill Martin for guidance and supervision during the optics laboratory work at the University of Hertfordshire.</p>
-        </section>
-      </article>
-    <section id="ensemble-allan">
-      <h2>ThAr detector stability across averaging times</h2>
-      <p>Two disjoint feature groups track similar detector motion in 273 held-out epochs. At 16.02 min the Y group Allan amplitude is 0.02374 px and the group-difference amplitude is 0.00175 px.</p>
-      <figure>
-        <img style="width:100%;height:auto" src="research/ensemble-allan/ensemble_allan.svg" alt="Detector X and Y Allan amplitudes versus averaging time for two disjoint feature groups and their difference." />
-        <figcaption>Lines show medians over 20 partitions of the same measurement sequence. Shading gives the 10th–90th partition percentiles. The quantities are in detector pixels.</figcaption>
-      </figure>
-      <div id="allan-explorer" hidden>
-        <label>Averaging time <select id="allan-scale"></select></label>
-        <p id="allan-result" aria-live="polite"></p>
-      </div>
-      <p><a href="research/ensemble-allan/summary.json">Summary JSON</a> · <a href="research/ensemble-allan/partition_metrics.csv">Partition data CSV</a> · <a href="research/ensemble-allan/ensemble_allan.pdf">Figure PDF</a> · <a href="research/ensemble-allan/ensemble_allan.png">Figure PNG (300 DPI)</a> · <a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/ENSEMBLE_ALLAN_STUDY.md">Methods and limitations</a></p>
-    </section>
-    <script defer src="research/ensemble-allan/explorer.js"></script>
-
-    </main>
-
-    <footer><span>Thorium-argon spectral-line guide</span><span>Reproducible Python · Privacy-reviewed derivatives · No raw FITS published</span></footer>
-  </body>
-</html>
+<div id="ensemble-allan">
+<div id="allan-explorer" hidden class="web-only">
+<label>Averaging time <select id="allan-scale"></select></label>
+<p id="allan-result" aria-live="polite"></p>
+</div>
+<p class="web-only"><a href="research/ensemble-allan/summary.json">Allan summary JSON</a> ·
+<a href="research/ensemble-allan/partition_metrics.csv">Partition CSV</a> ·
+<a href="research/ensemble-allan/ensemble_allan.pdf">Figure PDF</a></p>
+</div>
+<h3 id="gaussian-versus-moffat-profiles">Gaussian versus Moffat
+profiles</h3>
+<p><img src="assets/research/profile_validation.png"
+alt="Cross-half profile model comparison" /></p>
+<p><em>Figure 8. Two-way temporal-half prediction and native aperture
+sensitivity.</em></p>
+<p>Moffat profiles reduce the median paired held-out shape error by
+39.01% for 75 stack-qualified features (73/75 wins). A stricter
+24-feature native-quality subset gives a 7.43% median improvement in
+registered stacks and 6.41% in native half-medians (21/24 wins in the
+latter). Increasing the native aperture radius from 5 to 7 px increases
+median equivalent moment width by 12.47%. The result argues for explicit
+wing and aperture testing rather than assuming a Gaussian width is
+intrinsic. Selection and possible profile correlations prevent
+extrapolating to every line.</p>
+<p><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/PROFILE_VALIDATION_STUDY.md">Profile validation
+methods</a> · <a
+href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/results/profile-validation/summary.json">Aggregate results</a></p>
+<h3 id="repeatability-is-not-line-identity">Repeatability is not line
+identity</h3>
+<p><img src="assets/research/repeatability.png"
+alt="Full-frame repeatability and native screening" /></p>
+<p><em>Figure 9. Positive candidates, negative-contrast and
+position-offset controls, and native quality gate.</em></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Local contrast</th>
+<th style="text-align: right;">Half A positives</th>
+<th style="text-align: right;">Mutual matches</th>
+<th style="text-align: right;">Half A matched</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">62,818</td>
+<td style="text-align: right;">50,204</td>
+<td style="text-align: right;">79.92%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5,638</td>
+<td style="text-align: right;">5,046</td>
+<td style="text-align: right;">89.50%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2,086</td>
+<td style="text-align: right;">2,057</td>
+<td style="text-align: right;">98.61%</td>
+</tr>
+</tbody>
+</table>
+<p>At the highest threshold, 609 of 658 negative features (92.55%) also
+recur. Persistence cannot establish atomic identity: optical/background
+structure, filter ringing and detector effects can persist too. Of the
+50,204 moderate-threshold matches, 18,352 meet the detector-space
+isolation criterion and only 136 pass the strict native gate in all
+eight snapshots. In those 136 features the median equivalent moment
+width is 3.976 px, median width CV 1.06%, and median signed-aperture
+flux CV 1.80%. These are conditional descriptive statistics.</p>
+<p><img src="assets/research/spatial_validation.png"
+alt="Spatial holdout and contrast versus native-quality yield" /></p>
+<p><em>Figure 10. Region-held-out width prediction and native-gate
+yield.</em></p>
+<p>All 136 survive the higher joint-contrast threshold of 40, but that
+is still only 136/1,146 (11.87%) of the isolated candidates at that
+threshold. A linear position-only width model also fails to outperform a
+constant baseline in spatial holdout (0.336 versus 0.302 px RMSE, 132
+features in six eligible regions). I therefore do not recommend that
+correction on this evidence.</p>
+<p><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/REPEATABILITY_STUDY.md">Full-frame analysis</a> · <a
+href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/results/full-frame-repeatability/summary.json">Aggregate
+results</a></p>
+<h2 id="interpretation">Conclusions and what I
+learnt</h2>
+<p>The original question was why a thorium–argon spectrum has so many
+bright lines. The observations led to a more specific problem: how to
+select features that are useful rather than merely visible.</p>
+<ul>
+<li>The exposure ladder shows the trade-off between detecting faint
+structure and retaining headroom for bright cores. The simulated
+centroid test explains why multiple exposures may help.</li>
+<li>Profile widths and intensity variability differ persistently from
+feature to feature within one experiment. Wing-sensitive fits and
+aperture choices affect width estimates.</li>
+<li>Even a highly repeatable detector feature need not be an identified,
+usable spectral line. Strong controls, native profiles and independent
+validation matter.</li>
+<li>A simple spatial correction was not supported by held-out data. A
+negative result is preferable to applying a model whose apparent fit
+does not generalise.</li>
+</ul>
+<p>Through the work I developed experience with FITS and detector
+arrays, Python/NumPy/SciPy, robust background statistics, image
+registration, subpixel centroiding, multi-exposure combination,
+numerical optimisation, temporal and spatial holdout, Allan statistics
+and scientific plotting. Equally important was learning to keep
+simulated performance, direct measurements and physical interpretations
+separate.</p>
+<p>The next step is order tracing, extraction and matching to an
+independently vetted ThAr reference list, followed by a wavelength
+solution with held-out residuals and an uncertainty budget. No measured
+resolving power, absolute wavelength solution, atomic identification or
+radial-velocity precision is claimed here. The long sequence is from one
+run, the ladder has one exposure per duration, and native screening is
+restricted to selected snapshots. Bias/dark/flat corrections and
+independent instrumental calibration remain limitations of the supplied
+archive.</p>
+<h2 id="reproducibility-and-data-access">Reproducibility and data
+access</h2>
+<p>Public files provide analysis code, derived reference wavelengths,
+normalised detector displays, aggregate results and synthetic regression
+tests. The private FITS archive and raw temporal tables are not
+included, so the empirical studies require authorised access to those
+inputs.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">&quot;.[dev,reference]&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/run_centroid_recovery.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/build_lamp_schematics.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pytest</span></span></code></pre></div>
+<ul>
+<li><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/methodology.md">Analysis methodology</a>, <a
+href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/CLAIMS.md">claims and evidence</a>, <a
+href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/LIMITATIONS.md">limitations</a></li>
+<li><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/data/derived/nist-visible-reference-lines.csv">NIST
+reference subset</a>, <a
+href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/data/derived/measured-line-candidates-120s.csv">L01–L24 measured
+candidates</a></li>
+<li><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/tree/main/scripts">Analysis scripts</a>, <a
+href="https://github.com/Biswajit1999/exohspec-thar-atlas/tree/main/src/exohspec_thar">Python package</a>, <a href="https://github.com/Biswajit1999/exohspec-thar-atlas/tree/main/tests">tests</a>,
+<a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/CITATION.cff">citation metadata</a></li>
+</ul>
+<p>For authorised access to the four original frames, rebuild the
+exposure-ladder products with:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/build_products.py ThAr_30sec.fit ThAr_60sec.fit ThAr_120sec.fit ThAr_180sec.fit <span class="at">--output-root</span> .</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/build_science_report.py ThAr_30sec.fit ThAr_60sec.fit ThAr_120sec.fit ThAr_180sec.fit <span class="at">--output-root</span> .</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/build_reference_line_guide.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/build_explanatory_figures.py</span></code></pre></div>
+<p>The long-sequence methods and private-archive commands are given in
+the linked study notes. The website and technical report are generated
+from this README with <code>python scripts/build_study_site.py</code>
+(Pandoc required); the printable report uses Pandoc and ReportLab. The
+lamp illustrations are original programmatically drawn pen-style
+schematics, not photographs or reproductions of the instrument. The
+numerical plots are derived from measured or explicitly simulated data
+as indicated.</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>I thank <strong>Prof. Hugh Jones</strong> for supervising my EXOhSPEC
+research and <strong>Prof. Bill Martin</strong> for his guidance and
+supervision during my optics laboratory work at the University of
+Hertfordshire. This study grew out of that practical work. It is a
+personal research analysis, not an official instrument calibration or a
+statement of endorsement by the supervisors.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><a href="https://physics.nist.gov/asd">NIST Atomic Spectra
+Database</a>, SRD 78, and <a
+href="https://www.nist.gov/pml/spectrum-th-ar-hollow-cathode-lamps">Spectrum
+of Th-Ar Hollow Cathode Lamps</a>, SRD 161.</li>
+<li>Redman, S. L., Nave, G. &amp; Sansonetti, C. J. (2014). <a
+href="https://www.nist.gov/publications/spectrum-thorium-250-nm-5500-nm-ritz-wavelengths-and-optimized-energy-levels">The
+spectrum of thorium from 250 nm to 5500 nm: Ritz wavelengths and
+optimized energy levels</a>.</li>
+<li>Lovis, C. &amp; Pepe, F. (2007). <a
+href="https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/A%2BA/468/1115?format=html">A
+new list of thorium and argon spectral lines in the visible</a>, A&amp;A
+468, 1115.</li>
+<li>Murphy, M. T., Tzanavaris, P., Webb, J. K. &amp; Lovis, C. (2007).
+<a href="https://arxiv.org/abs/astro-ph/0703623">Selection of ThAr lines
+for wavelength calibration of echelle spectra</a>.</li>
+<li>Riley, W. J. &amp; Howe, D. A. (2008). <a
+href="https://doi.org/10.6028/NIST.SP.1065">Handbook of Frequency
+Stability Analysis</a>, NIST SP 1065.</li>
+</ol>
+<p>Code and original explanatory text are released under the MIT
+licence. Cite the repository using <a
+href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/CITATION.cff">CITATION.cff</a>.</p>
+</main><footer>Biswajit Jana · <a href="https://github.com/Biswajit1999/exohspec-thar-atlas">Source repository</a> · December 2026</footer>
+</body></html>

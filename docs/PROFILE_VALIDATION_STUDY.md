@@ -17,7 +17,8 @@ half-stacks, 5,000 capped emission candidates, 1,000 brightness-stratified
 All 44 files present in the checksum manifest and Core ZIP matched their
 listed byte sizes and SHA-256 digests; 13 manifest entries belong to material
 not present in the Core archive and were not verified. The larger FITS archive
-was not accessed. The raw archive and coordinate-bearing tables are private.
+was not accessed for this analysis; it was subsequently reconstructed and
+verified for the [full-frame repeatability study](REPEATABILITY_STUDY.md). The raw archive and coordinate-bearing tables are private.
 
 ## Methods
 

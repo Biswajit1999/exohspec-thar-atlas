@@ -262,49 +262,16 @@ def _save_measured_line_candidates(
 
 
 def _save_blue_red_ambiguity(signal_rate: np.ndarray, output: Path) -> None:
-    """Show the measured dispersion axis and both possible wavelength senses."""
-
+    """Display normalized image coordinates without assigning wavelength axes."""
     sample = signal_rate[::8, ::8]
     high = float(np.percentile(sample, 99.84))
     display = np.arcsinh(10 * np.clip(signal_rate / max(high, 1e-6), 0, None)) / np.arcsinh(10)
-    oriented = np.rot90(display, k=1)
-    fig = plt.figure(figsize=(13.2, 8.2), constrained_layout=True)
-    grid = fig.add_gridspec(3, 1, height_ratios=[7.2, 0.7, 0.7])
-    ax = fig.add_subplot(grid[0])
-    ax.imshow(oriented, origin="lower", aspect="auto", cmap="gray", vmin=0, vmax=1)
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.set_title(
-        "Blue and red ends of the measured format: calibration status",
-        color="#102f52", fontsize=17, fontweight="bold",
-    )
-    ax.text(
-        0.015, 0.965,
-        "Both wavelength senses remain possible until one order is matched to known lines.",
-        transform=ax.transAxes, va="top", color="#102f52", fontsize=9.5,
-        bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#102f52", alpha=0.94),
-    )
-    ax.annotate(
-        "dispersion coordinate along a traced order",
-        xy=(0.78, 0.08), xytext=(0.22, 0.08),
-        xycoords="axes fraction", textcoords="axes fraction",
-        ha="center", va="center", color="#102f52", fontsize=10,
-        bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#102f52", alpha=0.94),
-        arrowprops=dict(arrowstyle="-|>", color="#14b8a6", lw=2.2),
-    )
-    gradient = np.linspace(0, 1, 900)[None, :]
-    for row, reverse, label in ((1, False, "possible sense A"), (2, True, "possible sense B")):
-        bar = fig.add_subplot(grid[row])
-        values = gradient[:, ::-1] if reverse else gradient
-        bar.imshow(values, aspect="auto", cmap="turbo", extent=(0, 1, 0, 1))
-        left, right = (("red / longer λ", "violet-blue / shorter λ") if reverse else
-                       ("violet-blue / shorter λ", "red / longer λ"))
-        bar.text(0.01, 0.5, left, va="center", ha="left", color="white", fontsize=9, fontweight="bold")
-        bar.text(0.99, 0.5, right, va="center", ha="right", color="white", fontsize=9, fontweight="bold")
-        bar.text(0.50, 0.5, label, va="center", ha="center", color="white", fontsize=9,
-                 bbox=dict(boxstyle="round,pad=0.2", fc="#102f52", ec="white", alpha=0.85))
-        bar.set_axis_off()
-    fig.savefig(output, dpi=190, facecolor="white")
+    fig, ax = plt.subplots(figsize=(10, 7), constrained_layout=True)
+    ax.imshow(display, origin="lower", aspect="auto", cmap="gray", vmin=0, vmax=1,
+              extent=(0, 1, 0, 1))
+    ax.set(xlabel="Normalized display X", ylabel="Normalized display Y",
+           title="Measured detector format — wavelength direction unassigned")
+    fig.savefig(output, dpi=160, facecolor="white")
     plt.close(fig)
 
 
@@ -452,11 +419,8 @@ def _save_profiles(
         ax.grid(color="#cbd5e1", linewidth=0.65, alpha=0.75)
         ax.spines[["top", "right"]].set_visible(False)
         ax.set_ylim(0, 1.12)
-    wavelength_axis = axes[0].secondary_xaxis("top", functions=(lambda x: x, lambda x: x))
-    wavelength_axis.set_xticks([0.0, 0.5, 1.0], [r"$\lambda_{min}$", r"$\lambda_{mid}$", r"$\lambda_{max}$"])
-    wavelength_axis.set_xlabel("Wavelength parameter $\lambda(x,m)$ after calibration — values not yet solved")
     axes[-1].set_xlabel("Normalized detector coordinate along representative band")
-    fig.suptitle("Representative extracted detector-space profiles", fontsize=17, fontweight="bold")
+    fig.suptitle("Representative detector-space profiles (wavelength unassigned)", fontsize=17, fontweight="bold")
     fig.savefig(output, dpi=190, facecolor="white")
     plt.close(fig)
 
