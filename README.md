@@ -160,6 +160,31 @@ See the [profile validation study](docs/PROFILE_VALIDATION_STUDY.md) and
 
 ![Cross-half model comparison and native aperture sensitivity](results/profile-validation/profile_validation.png)
 
+## Full-frame repeatability and native-quality screening
+
+The reconstructed private FITS archive enables a full-frame cross-half
+census of two 91-exposure stacks and validation against eight native
+snapshots. At local contrast 40, **2,057/2,086 (98.61%)** positive candidates
+recur, but 609/658 (92.55%) negative features also recur. Repetition alone
+is not an atomic-line identification or calibration-quality guarantee.
+At contrast 8, 50,204 mutual matches yield 18,352 isolated candidates;
+136 pass the strict native shape gate in all eight snapshots.
+
+For this selected cohort, median width CV is **1.06%** and median aperture
+flux CV is **1.80%**. A spatially blocked validation finds a position-only
+linear width model worse than a constant baseline (0.336 versus 0.302 px
+RMSE). The study documents this negative result rather than recommending
+an unsupported correction.
+
+The purpose is to establish a reproducible candidate-quality workflow for
+future wavelength calibration, using robust statistics, native photometry,
+control experiments and held-out spatial validation. See the
+[full-frame study](docs/REPEATABILITY_STUDY.md),
+[aggregate results](results/full-frame-repeatability/summary.json) and
+[spatial validation figure](results/full-frame-repeatability/spatial_validation.png).
+
+![Full-frame repeatability and native validation](results/full-frame-repeatability/repeatability.png)
+
 ## Scientific importance and applications
 
 Thorium-argon spectra are used for:
