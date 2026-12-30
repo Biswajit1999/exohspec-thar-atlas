@@ -1,6 +1,6 @@
 """Synthetic deterministic checks for detector-profile analysis."""
 import numpy as np
-from profile_validation import X,Y,R,FIT,shape,fit_model,heldout_error,moment
+from profile_validation import X, FIT, shape, fit_model, heldout_error, moment
 
 def image(kind,pars):
     result=np.full(X.shape,500.0)
@@ -16,7 +16,8 @@ def test_gaussian_model_and_moments():
 
 def test_moffat_model_and_model_selection():
     p=image('Moffat',[5000,-.1,.1,3.1,2.1,.7,2.6])
-    q,ok=fit_model(p,'Moffat'); g,gok=fit_model(p,'Gaussian')
+    q,ok=fit_model(p,'Moffat')
+    g,gok=fit_model(p,'Gaussian')
     assert ok and gok
     assert heldout_error(q,p,'Moffat')<1e-7
     assert heldout_error(g,p,'Gaussian')>1e-3
