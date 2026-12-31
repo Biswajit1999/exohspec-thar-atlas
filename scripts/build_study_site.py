@@ -16,6 +16,38 @@ RESEARCH = {"profile_validation.png": "profile-validation",
             "spatial_validation.png": "full-frame-repeatability",
             "band_audit.png": "public-band-audit"}
 
+SEO = """<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A study of thorium–argon emission lines with EXOhSPEC | Biswajit Jana">
+<meta property="og:description" content="Biswajit Jana's EXOhSPEC thorium-argon (ThAr) research report: measured emission profiles, exposure response, eight-hour detector stability and calibration-feature validation.">
+<meta property="og:url" content="https://biswajit1999.github.io/exohspec-thar-atlas/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "A study of thorium–argon emission lines with EXOhSPEC",
+  "description": "Biswajit Jana's EXOhSPEC thorium-argon (ThAr) research report: measured emission profiles, exposure response, eight-hour detector stability and calibration-feature validation.",
+  "author": {
+    "@type": "Person",
+    "name": "Biswajit Jana",
+    "url": "https://github.com/Biswajit1999"
+  },
+  "url": "https://biswajit1999.github.io/exohspec-thar-atlas/",
+  "mainEntityOfPage": "https://biswajit1999.github.io/exohspec-thar-atlas/",
+  "dateModified": "2026-12-31",
+  "inLanguage": "en",
+  "keywords": [
+    "EXOhSPEC",
+    "thorium-argon",
+    "ThAr",
+    "astronomical spectroscopy",
+    "detector stability",
+    "wavelength calibration"
+  ],
+  "isAccessibleForFree": true
+}
+</script>"""
+
 SPECTRUM = """
 <div class="web-only" id="spectrum">
 <h3>Explore one measured detector band</h3>
@@ -90,7 +122,8 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Biswajit Jana's study of ThAr emission physics and measured EXOhSPEC detector profiles, exposure response, stability and validation.">
+<meta name="description" content="Biswajit Jana's EXOhSPEC thorium-argon (ThAr) research report: measured emission profiles, exposure response, eight-hour detector stability and calibration-feature validation.">
+{SEO}
 <meta name="author" content="Biswajit Jana">
 <link rel="canonical" href="https://biswajit1999.github.io/exohspec-thar-atlas/">
 <title>{TITLE} | Biswajit Jana</title>
