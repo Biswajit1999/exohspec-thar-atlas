@@ -87,10 +87,10 @@ The long sequence yielded 58,870 accepted elliptical-Gaussian fits from 108 feat
 
 ### Background, signal and line profiles
 
-I use the local background $B$ to separate the feature from its surroundings. A robust scatter estimate is
+I use the local background $B$ to separate the feature from its surroundings. A robust scatter estimate uses the median absolute deviation (MAD):
 
 $$
-\hat\sigma=1.4826\,\operatorname{median}(|I_i-\operatorname{median}(I)|).
+\hat\sigma=1.4826\,\mathrm{median}(|I_i-\mathrm{median}(I)|).
 $$
 
 For pixels in an aperture $\mathcal A$, signed background-subtracted flux and centroid are
@@ -164,6 +164,36 @@ In 24,000 seeded isolated-Gaussian injections based on the relative strengths of
 
 This is a controlled **simulation**, not an on-sky measurement. See [injection design and results](docs/CENTROID_RECOVERY_STUDY.md).
 
+### From the image to three projected profiles
+
+![Representative detector-space band profiles](web/assets/representative-profiles.png)
+
+*Figure 6a. Three selected detector strips. These are intensity projections, not traced, wavelength-calibrated echelle orders.*
+
+The three curves come from the HDR detector derivative. I count pixels above the 98.7th percentile of positive HDR signal in each row, smooth that row-count sequence, and normally select the three strongest separated maxima (with a top-three-row fallback if fewer than three peaks are found). For each selected row, I sum non-negative signal across a narrow strip, smooth along the displayed coordinate with a 1.1-pixel Gaussian, and average into at most 900 bins. Each illustrative strip is divided by its own 99.7th percentile, clipped to 1.2, and plotted with a common nonlinear asinh display transform. The curves therefore reveal peak locations and weaker structure, not absolute flux ratios or native centroid precision. Band A–C are not atomic or order identifiers.
+
+All three curves show a prominent feature complex near normalised position 0.33, but their weaker peaks differ. A projection can mix neighbouring features, and it cannot establish whether peaks at the same coordinate belong to the same transition. The displayed direction is not necessarily the dispersion direction.
+
+#### A reproducible audit of the public strongest-band export
+
+The interactive exposure comparison is a separate export of 900 bins from the same selected strongest band. It uses a **common** HDR scaling factor and caps the relative rates at 1.35 before the display transform. Unlike the three illustrative curves, this allows an explicit comparison of the stored relative rates, within the limitations of compression and rounding.
+
+![Measured public band export audit](results/public-band-audit/band_audit.png)
+
+*Figure 6b. Same-band exposure-rate profiles, the dominant feature complex, and exact agreement with the rounded HDR export.*
+
+| Exposure | Bins equal to HDR (of 900) | Bins at export ceiling | RMSE to HDR (relative rate) |
+|---|---:|---:|---:|
+| 30 s | 2 | 3 | 0.006069 |
+| 60 s | 2 | 3 | 0.003165 |
+| 120 s | 3 | 3 | 0.001602 |
+| 180 s | 899 | 2 | 0.0000344 |
+| HDR | 900 | 2 | 0 |
+
+The only exported difference between the 180 s and HDR profiles occurs at position 0.330556: 1.329844 versus 1.330876. HDR and the longest exposure agree in 99.89% of the rounded bins. This is consistent with longest-eligible-exposure selection, but it is not an independent test of HDR accuracy. Two bins in both exports reach the artificial display ceiling; they are not counts of saturated physical detector pixels. More importantly, compression, clipping and projecting neighbouring rows can hide pixel-level differences and blend structure. The striking visual peak is not a basis for claiming subpixel or radial-velocity precision. The injection experiment above and the native-frame analysis below address different questions.
+
+[Reproduce the public band audit](scripts/analyse_public_band.py) · [Machine-readable results and input hash](results/public-band-audit/summary.json).
+
 ### Stability across the long sequence
 
 Among 107 high-coverage features, median fitted equivalent Gaussian FWHM is 3.759 px; median temporal width CV is 1.679% and median ensemble-normalised flux CV is 2.053%. Width and normalised-flux variability rankings agree between temporal halves (Spearman $\rho=0.9994$ and 0.9906).
@@ -208,6 +238,21 @@ All 136 survive the higher joint-contrast threshold of 40, but that is still onl
 
 [Full-frame analysis](docs/REPEATABILITY_STUDY.md) · [Aggregate results](results/full-frame-repeatability/summary.json)
 
+## Scientific context and contribution
+
+This work is not the first ThAr atlas or the first investigation of line selection. The purpose is to establish what can be demonstrated specifically from my EXOhSPEC laboratory data before a wavelength solution is available.
+
+| Published study | Related question | Difference from this study |
+|---|---|---|
+| Lovis & Pepe (2007), HARPS | Built a calibrated visible ThAr line list and investigated blends using high-resolution spectra. | This work does not propose new reference wavelengths; it tests instrument-specific candidate quality in detector space. |
+| Murphy et al. (2007), UVES | Combined laboratory wavelengths and instrument properties to select usable calibration lines; reported improved residuals in a fitted wavelength solution. | Here negative-contrast and position-offset controls quantify why repeatability alone is insufficient, before line identification. No velocity or wavelength residual is claimed. |
+| Schmidt & Bouchy (2024), ESPRESSO | Measured a non-Gaussian, asymmetric and spatially varying instrumental line-spread function using a laser frequency comb and improved agreement between independent wavelength solutions. | The Gaussian/Moffat comparison here is a held-out two-dimensional empirical profile test using ThAr features, not a calibrated one-dimensional LSF measurement. |
+| Jones (2025), EXOhSPEC project seminar | Described the broader instrument-development programme, including calibration and active metrology. | The present work is a personal detector-data study; it does not represent an official calibration or claim the performance of the entire instrument. |
+
+My contribution is the combined evidence chain: an exposure ladder and controlled centroid simulation; observed within-run profile variability; prediction on disjoint temporal halves and native images; negative controls and a failed spatial extrapolation; and a public compressed-profile audit that anyone can rerun without the private FITS data. These methods are established individually. It is the particular dataset, explicit evaluation sequence, and contrasting positive and negative results that distinguish this report. The literature consulted does not establish priority or prove that no other team has used the same combination.
+
+The most informative result is not the number of bright peaks but the distinction between persistence and usability. At high contrast, 98.61% of positive candidates recur, yet 92.55% of negative-contrast structures also recur. Native shape screening retains 136 candidates across eight sampled frames; their median width and flux CVs are 1.06% and 1.80%. These findings motivate a more selective reference-feature pipeline rather than an unvalidated wavelength atlas.
+
 ## Conclusions and what I learnt
 
 The original question was why a thorium–argon spectrum has so many bright lines. The observations led to a more specific problem: how to select features that are useful rather than merely visible.
@@ -228,6 +273,7 @@ Public files provide analysis code, derived reference wavelengths, normalised de
 ```bash
 python -m pip install -e ".[dev,reference]"
 python scripts/run_centroid_recovery.py
+python scripts/analyse_public_band.py
 python scripts/build_lamp_schematics.py
 pytest
 ```
@@ -258,5 +304,8 @@ I thank **Prof. Hugh Jones** for supervising my EXOhSPEC research and **Prof. Bi
 3. Lovis, C. & Pepe, F. (2007). [A new list of thorium and argon spectral lines in the visible](https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/A%2BA/468/1115?format=html), A&A 468, 1115.
 4. Murphy, M. T., Tzanavaris, P., Webb, J. K. & Lovis, C. (2007). [Selection of ThAr lines for wavelength calibration of echelle spectra](https://arxiv.org/abs/astro-ph/0703623).
 5. Riley, W. J. & Howe, D. A. (2008). [Handbook of Frequency Stability Analysis](https://doi.org/10.6028/NIST.SP.1065), NIST SP 1065.
+
+6. Schmidt, T. M. & Bouchy, F. (2024). [Characterization of the ESPRESSO line-spread function and improvement of the wavelength calibration accuracy](https://doi.org/10.1093/mnras/stae920), MNRAS 530, 1252–1273.
+7. Jones, H. R. A. (2025). [On-sky with a small stable high-resolution spectrograph](https://indico-tdli.sjtu.edu.cn/event/2953/), EXOhSPEC project seminar, Tsung-Dao Lee Institute, 16 January 2025 (context, not peer-reviewed validation).
 
 Code and original explanatory text are released under the MIT licence. Cite the repository using [CITATION.cff](CITATION.cff).

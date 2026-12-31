@@ -199,9 +199,9 @@ profiles</h3>
 <p>I use the local background
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
 to separate the feature from its surroundings. A robust scatter estimate
-is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1.4826</mn><mspace width="0.167em"></mspace><mo>median</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>−</mo><mo>median</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\hat\sigma=1.4826\,\operatorname{median}(|I_i-\operatorname{median}(I)|).
+uses the median absolute deviation (MAD):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1.4826</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>−</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\hat\sigma=1.4826\,\mathrm{median}(|I_i-\mathrm{median}(I)|).
 </annotation></semantics></math></p>
 <p>For pixels in an aperture
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒜</mi><annotation encoding="application/x-tex">\mathcal A</annotation></semantics></math>,
@@ -368,6 +368,104 @@ centroid recovery:</p>
 <p>This is a controlled <strong>simulation</strong>, not an on-sky
 measurement. See <a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/CENTROID_RECOVERY_STUDY.md">injection
 design and results</a>.</p>
+<h3 id="from-the-image-to-three-projected-profiles">From the image to
+three projected profiles</h3>
+<p><img src="assets/representative-profiles.png"
+alt="Representative detector-space band profiles" /></p>
+<p><em>Figure 6a. Three selected detector strips. These are intensity
+projections, not traced, wavelength-calibrated echelle orders.</em></p>
+<p>The three curves come from the HDR detector derivative. I count
+pixels above the 98.7th percentile of positive HDR signal in each row,
+smooth that row-count sequence, and normally select the three strongest
+separated maxima (with a top-three-row fallback if fewer than three
+peaks are found). For each selected row, I sum non-negative signal
+across a narrow strip, smooth along the displayed coordinate with a
+1.1-pixel Gaussian, and average into at most 900 bins. Each illustrative
+strip is divided by its own 99.7th percentile, clipped to 1.2, and
+plotted with a common nonlinear asinh display transform. The curves
+therefore reveal peak locations and weaker structure, not absolute flux
+ratios or native centroid precision. Band A–C are not atomic or order
+identifiers.</p>
+<p>All three curves show a prominent feature complex near normalised
+position 0.33, but their weaker peaks differ. A projection can mix
+neighbouring features, and it cannot establish whether peaks at the same
+coordinate belong to the same transition. The displayed direction is not
+necessarily the dispersion direction.</p>
+<h4 id="a-reproducible-audit-of-the-public-strongest-band-export">A
+reproducible audit of the public strongest-band export</h4>
+<p>The interactive exposure comparison is a separate export of 900 bins
+from the same selected strongest band. It uses a <strong>common</strong>
+HDR scaling factor and caps the relative rates at 1.35 before the
+display transform. Unlike the three illustrative curves, this allows an
+explicit comparison of the stored relative rates, within the limitations
+of compression and rounding.</p>
+<p><img src="assets/research/band_audit.png"
+alt="Measured public band export audit" /></p>
+<p><em>Figure 6b. Same-band exposure-rate profiles, the dominant feature
+complex, and exact agreement with the rounded HDR export.</em></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Exposure</th>
+<th style="text-align: right;">Bins equal to HDR (of 900)</th>
+<th style="text-align: right;">Bins at export ceiling</th>
+<th style="text-align: right;">RMSE to HDR (relative rate)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>30 s</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.006069</td>
+</tr>
+<tr class="even">
+<td>60 s</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.003165</td>
+</tr>
+<tr class="odd">
+<td>120 s</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.001602</td>
+</tr>
+<tr class="even">
+<td>180 s</td>
+<td style="text-align: right;">899</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0000344</td>
+</tr>
+<tr class="odd">
+<td>HDR</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The only exported difference between the 180 s and HDR profiles
+occurs at position 0.330556: 1.329844 versus 1.330876. HDR and the
+longest exposure agree in 99.89% of the rounded bins. This is consistent
+with longest-eligible-exposure selection, but it is not an independent
+test of HDR accuracy. Two bins in both exports reach the artificial
+display ceiling; they are not counts of saturated physical detector
+pixels. More importantly, compression, clipping and projecting
+neighbouring rows can hide pixel-level differences and blend structure.
+The striking visual peak is not a basis for claiming subpixel or
+radial-velocity precision. The injection experiment above and the
+native-frame analysis below address different questions.</p>
+<p><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/scripts/analyse_public_band.py">Reproduce the public band
+audit</a> · <a
+href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/results/public-band-audit/summary.json">Machine-readable results
+and input hash</a>.</p>
 
 <div class="web-only" id="spectrum">
 <h3>Explore one measured detector band</h3>
@@ -385,8 +483,6 @@ design and results</a>.</p>
 </svg>
 <p class="chart-note"><b id="series-label">HDR</b> · Asinh-scaled relative signal rate; not calibrated wavelength.</p>
 <noscript><p>JavaScript is required for the exposure selector.</p></noscript>
-<img loading="lazy" src="assets/representative-profiles.png" alt="Three measured profiles on normalized detector axes">
-<figcaption>Static measured profiles: the display scaling reveals weak peaks but is not a flux measurement.</figcaption>
 </figure>
 </div>
 <h3 id="stability-across-the-long-sequence">Stability across the long
@@ -494,6 +590,78 @@ correction on this evidence.</p>
 <p><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/REPEATABILITY_STUDY.md">Full-frame analysis</a> · <a
 href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/results/full-frame-repeatability/summary.json">Aggregate
 results</a></p>
+<h2 id="scientific-context-and-contribution">Scientific context and
+contribution</h2>
+<p>This work is not the first ThAr atlas or the first investigation of
+line selection. The purpose is to establish what can be demonstrated
+specifically from my EXOhSPEC laboratory data before a wavelength
+solution is available.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Published study</th>
+<th>Related question</th>
+<th>Difference from this study</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lovis &amp; Pepe (2007), HARPS</td>
+<td>Built a calibrated visible ThAr line list and investigated blends
+using high-resolution spectra.</td>
+<td>This work does not propose new reference wavelengths; it tests
+instrument-specific candidate quality in detector space.</td>
+</tr>
+<tr class="even">
+<td>Murphy et al. (2007), UVES</td>
+<td>Combined laboratory wavelengths and instrument properties to select
+usable calibration lines; reported improved residuals in a fitted
+wavelength solution.</td>
+<td>Here negative-contrast and position-offset controls quantify why
+repeatability alone is insufficient, before line identification. No
+velocity or wavelength residual is claimed.</td>
+</tr>
+<tr class="odd">
+<td>Schmidt &amp; Bouchy (2024), ESPRESSO</td>
+<td>Measured a non-Gaussian, asymmetric and spatially varying
+instrumental line-spread function using a laser frequency comb and
+improved agreement between independent wavelength solutions.</td>
+<td>The Gaussian/Moffat comparison here is a held-out two-dimensional
+empirical profile test using ThAr features, not a calibrated
+one-dimensional LSF measurement.</td>
+</tr>
+<tr class="even">
+<td>Jones (2025), EXOhSPEC project seminar</td>
+<td>Described the broader instrument-development programme, including
+calibration and active metrology.</td>
+<td>The present work is a personal detector-data study; it does not
+represent an official calibration or claim the performance of the entire
+instrument.</td>
+</tr>
+</tbody>
+</table>
+<p>My contribution is the combined evidence chain: an exposure ladder
+and controlled centroid simulation; observed within-run profile
+variability; prediction on disjoint temporal halves and native images;
+negative controls and a failed spatial extrapolation; and a public
+compressed-profile audit that anyone can rerun without the private FITS
+data. These methods are established individually. It is the particular
+dataset, explicit evaluation sequence, and contrasting positive and
+negative results that distinguish this report. The literature consulted
+does not establish priority or prove that no other team has used the
+same combination.</p>
+<p>The most informative result is not the number of bright peaks but the
+distinction between persistence and usability. At high contrast, 98.61%
+of positive candidates recur, yet 92.55% of negative-contrast structures
+also recur. Native shape screening retains 136 candidates across eight
+sampled frames; their median width and flux CVs are 1.06% and 1.80%.
+These findings motivate a more selective reference-feature pipeline
+rather than an unvalidated wavelength atlas.</p>
 <h2 id="interpretation">Conclusions and what I
 learnt</h2>
 <p>The original question was why a thorium–argon spectrum has so many
@@ -539,8 +707,9 @@ inputs.</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">&quot;.[dev,reference]&quot;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/run_centroid_recovery.py</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/build_lamp_schematics.py</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pytest</span></span></code></pre></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/analyse_public_band.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/build_lamp_schematics.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pytest</span></span></code></pre></div>
 <ul>
 <li><a href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/methodology.md">Analysis methodology</a>, <a
 href="https://github.com/Biswajit1999/exohspec-thar-atlas/blob/main/docs/CLAIMS.md">claims and evidence</a>, <a
@@ -577,24 +746,33 @@ personal research analysis, not an official instrument calibration or a
 statement of endorsement by the supervisors.</p>
 <h2 id="references">References</h2>
 <ol type="1">
-<li><a href="https://physics.nist.gov/asd">NIST Atomic Spectra
+<li><p><a href="https://physics.nist.gov/asd">NIST Atomic Spectra
 Database</a>, SRD 78, and <a
 href="https://www.nist.gov/pml/spectrum-th-ar-hollow-cathode-lamps">Spectrum
-of Th-Ar Hollow Cathode Lamps</a>, SRD 161.</li>
-<li>Redman, S. L., Nave, G. &amp; Sansonetti, C. J. (2014). <a
+of Th-Ar Hollow Cathode Lamps</a>, SRD 161.</p></li>
+<li><p>Redman, S. L., Nave, G. &amp; Sansonetti, C. J. (2014). <a
 href="https://www.nist.gov/publications/spectrum-thorium-250-nm-5500-nm-ritz-wavelengths-and-optimized-energy-levels">The
 spectrum of thorium from 250 nm to 5500 nm: Ritz wavelengths and
-optimized energy levels</a>.</li>
-<li>Lovis, C. &amp; Pepe, F. (2007). <a
+optimized energy levels</a>.</p></li>
+<li><p>Lovis, C. &amp; Pepe, F. (2007). <a
 href="https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/A%2BA/468/1115?format=html">A
 new list of thorium and argon spectral lines in the visible</a>, A&amp;A
-468, 1115.</li>
-<li>Murphy, M. T., Tzanavaris, P., Webb, J. K. &amp; Lovis, C. (2007).
-<a href="https://arxiv.org/abs/astro-ph/0703623">Selection of ThAr lines
-for wavelength calibration of echelle spectra</a>.</li>
-<li>Riley, W. J. &amp; Howe, D. A. (2008). <a
+468, 1115.</p></li>
+<li><p>Murphy, M. T., Tzanavaris, P., Webb, J. K. &amp; Lovis, C.
+(2007). <a href="https://arxiv.org/abs/astro-ph/0703623">Selection of
+ThAr lines for wavelength calibration of echelle spectra</a>.</p></li>
+<li><p>Riley, W. J. &amp; Howe, D. A. (2008). <a
 href="https://doi.org/10.6028/NIST.SP.1065">Handbook of Frequency
-Stability Analysis</a>, NIST SP 1065.</li>
+Stability Analysis</a>, NIST SP 1065.</p></li>
+<li><p>Schmidt, T. M. &amp; Bouchy, F. (2024). <a
+href="https://doi.org/10.1093/mnras/stae920">Characterization of the
+ESPRESSO line-spread function and improvement of the wavelength
+calibration accuracy</a>, MNRAS 530, 1252–1273.</p></li>
+<li><p>Jones, H. R. A. (2025). <a
+href="https://indico-tdli.sjtu.edu.cn/event/2953/">On-sky with a small
+stable high-resolution spectrograph</a>, EXOhSPEC project seminar,
+Tsung-Dao Lee Institute, 16 January 2025 (context, not peer-reviewed
+validation).</p></li>
 </ol>
 <p>Code and original explanatory text are released under the MIT
 licence. Cite the repository using <a

@@ -1,0 +1,56 @@
+{
+  "n_bins": 900,
+  "display_cap": 1.35,
+  "profiles": [
+    {
+      "profile": "30 s",
+      "equal_to_hdr_at_exported_precision": 2,
+      "display_capped_bins": 3,
+      "median_relative_rate": 0.0074625,
+      "rmse_to_hdr_all_bins": 0.0060686043714075375,
+      "rmse_to_hdr_jointly_uncapped_bins": 0.006045114276914768
+    },
+    {
+      "profile": "60 s",
+      "equal_to_hdr_at_exported_precision": 2,
+      "display_capped_bins": 3,
+      "median_relative_rate": 0.0046085,
+      "rmse_to_hdr_all_bins": 0.003165010584676,
+      "rmse_to_hdr_jointly_uncapped_bins": 0.0031053295835937406
+    },
+    {
+      "profile": "120 s",
+      "equal_to_hdr_at_exported_precision": 3,
+      "display_capped_bins": 3,
+      "median_relative_rate": 0.002088,
+      "rmse_to_hdr_all_bins": 0.0016018571256860325,
+      "rmse_to_hdr_jointly_uncapped_bins": 0.0014720071956164104
+    },
+    {
+      "profile": "180 s",
+      "equal_to_hdr_at_exported_precision": 899,
+      "display_capped_bins": 2,
+      "median_relative_rate": 0.001485,
+      "rmse_to_hdr_all_bins": 3.4399999999997394e-05,
+      "rmse_to_hdr_jointly_uncapped_bins": 3.443828604412298e-05
+    },
+    {
+      "profile": "HDR",
+      "equal_to_hdr_at_exported_precision": 900,
+      "display_capped_bins": 2,
+      "median_relative_rate": 0.001485,
+      "rmse_to_hdr_all_bins": 0.0,
+      "rmse_to_hdr_jointly_uncapped_bins": 0.0
+    }
+  ],
+  "hdr_vs_180s_changed_bins": [
+    {
+      "normalized_coordinate": 0.330556,
+      "hdr": 1.330876,
+      "180s": 1.329844,
+      "difference": 0.0010319999999999219
+    }
+  ],
+  "scope": "Rounded, compressed public detector-band rates; not native pixels, calibrated wavelengths, a saturation map or an independent HDR validation.",
+  "input_sha256": "f01a4f37f67c35e0bf8265e2bf7bfbd8e19a20752134cf744b81581c195ba22f"
+}

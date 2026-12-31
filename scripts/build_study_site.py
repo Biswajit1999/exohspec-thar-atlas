@@ -11,7 +11,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/Biswajit1999/exohspec-thar-atlas"
 TITLE = "A study of thorium–argon emission lines with EXOhSPEC"
-RESEARCH = ("profile_validation.png", "repeatability.png", "spatial_validation.png")
+RESEARCH = {"profile_validation.png": "profile-validation",
+            "repeatability.png": "full-frame-repeatability",
+            "spatial_validation.png": "full-frame-repeatability",
+            "band_audit.png": "public-band-audit"}
 
 SPECTRUM = """
 <div class="web-only" id="spectrum">
@@ -30,8 +33,6 @@ SPECTRUM = """
 </svg>
 <p class="chart-note"><b id="series-label">HDR</b> · Asinh-scaled relative signal rate; not calibrated wavelength.</p>
 <noscript><p>JavaScript is required for the exposure selector.</p></noscript>
-<img loading="lazy" src="assets/representative-profiles.png" alt="Three measured profiles on normalized detector axes">
-<figcaption>Static measured profiles: the display scaling reveals weak peaks but is not a flux measurement.</figcaption>
 </figure>
 </div>
 """
@@ -71,8 +72,7 @@ def main():
     (ROOT / "report" / "technical-report.md").write_text(report, encoding="utf-8")
     assets = ROOT / "web" / "assets" / "research"
     assets.mkdir(parents=True, exist_ok=True)
-    for name in RESEARCH:
-        group = "profile-validation" if name == RESEARCH[0] else "full-frame-repeatability"
+    for name, group in RESEARCH.items():
         shutil.copyfile(ROOT / "results" / group / name, assets / name)
     body = subprocess.run(
         ["pandoc", "--from=markdown+tex_math_dollars-implicit_figures",
