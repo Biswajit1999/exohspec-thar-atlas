@@ -1,0 +1,136 @@
+{
+  "input": "data/derived/measured-line-candidates-120s.csv",
+  "input_git_blob": "b861f66bfd0c3de6ec9772bfc369c29cbfd377d7",
+  "input_sha256": "513c976ed095c148b067b224a9b8d4641c295f230dcf3561f05b60a58118f99c",
+  "question": "Candidate crowding in normalized detector coordinates",
+  "method": "Calculate nearest-neighbour distances between the retained 120 s emission-feature candidates, and identify the closest pairs without converting to pixels or assigning wavelengths.",
+  "headline": "24 retained candidates; closest normalized-coordinate separation 0.055507. Median nearest-neighbour separation 0.071498.",
+  "columns": [
+    "Feature",
+    "Nearest feature",
+    "Normalized separation"
+  ],
+  "rows": [
+    [
+      "L10",
+      "L16",
+      0.055507
+    ],
+    [
+      "L16",
+      "L10",
+      0.055507
+    ],
+    [
+      "L07",
+      "L20",
+      0.057807
+    ],
+    [
+      "L20",
+      "L07",
+      0.057807
+    ],
+    [
+      "L06",
+      "L24",
+      0.0594
+    ],
+    [
+      "L24",
+      "L06",
+      0.0594
+    ],
+    [
+      "L12",
+      "L17",
+      0.062877
+    ],
+    [
+      "L17",
+      "L12",
+      0.062877
+    ],
+    [
+      "L03",
+      "L16",
+      0.065118
+    ],
+    [
+      "L04",
+      "L17",
+      0.067402
+    ],
+    [
+      "L09",
+      "L03",
+      0.0675
+    ],
+    [
+      "L02",
+      "L19",
+      0.071498
+    ],
+    [
+      "L19",
+      "L02",
+      0.071498
+    ],
+    [
+      "L11",
+      "L15",
+      0.07957
+    ],
+    [
+      "L15",
+      "L11",
+      0.07957
+    ],
+    [
+      "L22",
+      "L12",
+      0.090218
+    ],
+    [
+      "L05",
+      "L24",
+      0.098585
+    ],
+    [
+      "L23",
+      "L05",
+      0.10585
+    ],
+    [
+      "L01",
+      "L19",
+      0.117307
+    ],
+    [
+      "L13",
+      "L11",
+      0.119475
+    ],
+    [
+      "L14",
+      "L22",
+      0.137515
+    ],
+    [
+      "L18",
+      "L14",
+      0.173649
+    ],
+    [
+      "L08",
+      "L01",
+      0.188988
+    ],
+    [
+      "L21",
+      "L18",
+      0.33564
+    ]
+  ],
+  "boundary": "The published candidate list is selected, not a complete line catalogue. Normalized x/y are not necessarily isotropic physical coordinates; distance is only a display metric."
+}
